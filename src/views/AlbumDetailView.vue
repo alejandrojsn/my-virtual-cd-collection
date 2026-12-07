@@ -78,6 +78,17 @@ const battleEntriesByTrackId = computed(() => {
 
 const hasBattleRanking = computed(() => battleEntriesByTrackId.value.size > 0)
 
+const hasAnyRatedTracks = computed(() => (album.value?.ratedCount ?? 0) > 0)
+
+const showSortToggle = computed(() => {
+  if (!IS_STATIC_SITE) return true
+  return hasAnyRatedTracks.value || hasBattleRanking.value
+})
+
+function ratingLabel(value) {
+  return RATING_CRITERIA.find((c) => c.value === value)?.label || ''
+}
+
 const sortedTracks = computed(() => {
   if (!album.value?.tracks) return []
   const list = [...album.value.tracks]
@@ -385,7 +396,7 @@ onMounted(loadAlbum)
             </p>
           </div>
 
-          <div class="sort-toggle" role="group" aria-label="Sort tracklist">
+          <div v-if="showSortToggle" class="sort-toggle" role="group" aria-label="Sort tracklist">
             <button
               class="sort-btn"
               :class="{ active: sortBy === 'order' }"
@@ -394,6 +405,7 @@ onMounted(loadAlbum)
               Track Order
             </button>
             <button
+              v-if="!IS_STATIC_SITE || hasAnyRatedTracks"
               class="sort-btn"
               :class="{ active: sortBy === 'rating' }"
               @click="sortBy = 'rating'"
@@ -411,7 +423,7 @@ onMounted(loadAlbum)
           </div>
         </div>
 
-        <div class="rating-legend" aria-label="Rating scale">
+        <div v-if="!IS_STATIC_SITE || hasAnyRatedTracks" class="rating-legend" aria-label="Rating scale">
           <span v-for="item in RATING_CRITERIA" :key="item.value" class="legend-item">
             <span class="legend-num">{{ item.value }}</span>
             <span class="legend-label">{{ item.label }}</span>
@@ -471,7 +483,7 @@ onMounted(loadAlbum)
               </span>
             </div>
 
-            <div class="rating-controls" role="group" :aria-label="`Rate ${track.title}`">
+            <div v-if="!IS_STATIC_SITE" class="rating-controls" role="group" :aria-label="`Rate ${track.title}`">
               <button
                 v-for="item in RATING_CRITERIA"
                 :key="item.value"
@@ -479,21 +491,24 @@ onMounted(loadAlbum)
                 :class="{
                   selected: track.rating === item.value,
                   filled: track.rating !== null && item.value <= track.rating,
-                  readonly: IS_STATIC_SITE,
                 }"
-                :disabled="IS_STATIC_SITE"
                 :title="
-                  IS_STATIC_SITE
-                    ? `${item.value}: ${item.label}`
-                    : track.rating === item.value
-                      ? 'Click to clear rating'
-                      : `${item.value}: ${item.label}`
+                  track.rating === item.value
+                    ? 'Click to clear rating'
+                    : `${item.value}: ${item.label}`
                 "
                 @click="handleRate(track, item.value)"
               >
                 {{ item.value }}
               </button>
             </div>
+            <span
+              v-else-if="track.rating !== null"
+              class="static-rating-badge"
+              :title="`${track.rating}: ${ratingLabel(track.rating)}`"
+            >
+              ★ {{ track.rating }}
+            </span>
           </li>
         </ol>
       </section>
@@ -959,6 +974,21 @@ onMounted(loadAlbum)
 
 .rate-btn.readonly {
   cursor: default;
+}
+
+.static-rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fffaf3;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(184, 102, 28, 0.24);
 }
 
 .rate-btn.filled {
