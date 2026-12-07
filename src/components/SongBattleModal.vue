@@ -19,7 +19,9 @@ const props = defineProps({
 
 const emit = defineEmits(['close', 'saved'])
 
-const state = ref(createBattleState(props.album.tracks))
+const eligibleTracks = computed(() => props.album.tracks.filter((t) => !t.isInterlude))
+
+const state = ref(createBattleState(eligibleTracks.value))
 const currentPair = ref(pickNextPair(state.value))
 const finished = ref(false)
 const saving = ref(false)
@@ -85,7 +87,7 @@ function keepGoing() {
 }
 
 function startOver() {
-  state.value = createBattleState(props.album.tracks)
+  state.value = createBattleState(eligibleTracks.value)
   currentPair.value = pickNextPair(state.value)
   finished.value = false
   saveError.value = ''

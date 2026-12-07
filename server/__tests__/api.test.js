@@ -271,4 +271,44 @@ describe('CD Shelf API', () => {
     expect(second.body.revisit.id).toBe(first.body.revisit.id)
     expect(second.body.queue.id).toBe(first.body.queue.id)
   })
+
+  it('caps album rating to top 12 songs and excludes interludes', async () => {
+    // Create a 15-track manual album
+    const trackNames = Array.from({ length: 15 }, (_, i) => `Song ${i + 1}`)
+    const createRes = await request(app)
+      .post('/api/albums')
+      .send({ title: 'Long Album', artist: 'Test Artist', tracks: trackNames })
+      .expect(201)
+
+    const tracks = createRes.body.album.tracks
+    // Rate first 12 tracks as 5, last 3 tracks as 2
+    for (let i = 0; i < 12; i++) {
+      await request(app).patch(`/api/tracks/${tracks[i].id}/rating`).send({ rating: 5 }).expect(200)
+    }
+    let lastSummary
+    for (let i = 12; i < 15; i++) {
+      const r = await request(app)
+        .patch(`/api/tracks/${tracks[i].id}/rating`)
+        .send({ rating: 2 })
+        .expect(200)
+      lastSummary = r.body.albumSummary
+    }
+
+    // Top 12 are all 5s -> average must be 5.00, not dragged down by tracks 13-15
+    expect(lastSummary.averageRating).toBe(5)
+    expect(lastSummary.ratedCount).toBe(15)
+    expect(lastSummary.countedTracks).toBe(12)
+
+    // Marking one of the 5-star tracks as an interlude excludes it, so one 2-star track enters top 12
+    const interludeRes = await request(app)
+      .patch(`/api/tracks/${tracks[0].id}/interlude`)
+      .send({ isInterlude: true })
+      .expect(200)
+
+    expect(interludeRes.body.track.isInterlude).toBe(true)
+    expect(interludeRes.body.albumSummary.trackCount).toBe(14)
+    expect(interludeRes.body.albumSummary.ratedCount).toBe(14)
+    // (11*5 + 1*2) / 12 = 57 / 12 = 4.75
+    expect(interludeRes.body.albumSummary.averageRating).toBe(4.75)
+  })
 })

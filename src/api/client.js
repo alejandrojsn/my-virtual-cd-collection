@@ -105,6 +105,13 @@ export const api = {
     })
   },
 
+  async setTrackInterlude(trackId, isInterlude) {
+    return request(`/api/tracks/${trackId}/interlude`, {
+      method: 'PATCH',
+      body: JSON.stringify({ isInterlude }),
+    })
+  },
+
   async reorderTracks(albumId, trackIds) {
     const data = await request(`/api/albums/${albumId}/track-order`, {
       method: 'PATCH',

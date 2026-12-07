@@ -46,7 +46,7 @@ const ratingCounts = computed(() => {
   const counts = new Map()
   if (!album.value?.tracks) return counts
   for (const t of album.value.tracks) {
-    if (t.rating !== null && t.rating !== undefined) {
+    if (!t.isInterlude && t.rating !== null && t.rating !== undefined) {
       counts.set(t.rating, (counts.get(t.rating) || 0) + 1)
     }
   }
@@ -62,10 +62,15 @@ const hasTiedRatings = computed(() => {
 
 function isTrackDraggable(track) {
   if (IS_STATIC_SITE) return false
+  if (track.isInterlude) return false
   if (sortBy.value !== 'rating') return false
   if (track.rating === null || track.rating === undefined) return false
   return (ratingCounts.value.get(track.rating) || 0) > 1
 }
+
+const eligibleTrackCount = computed(() =>
+  album.value?.tracks ? album.value.tracks.filter((t) => !t.isInterlude).length : 0
+)
 
 const battleEntriesByTrackId = computed(() => {
   const map = new Map()
@@ -106,8 +111,10 @@ const sortedTracks = computed(() => {
 
   if (sortBy.value === 'rating') {
     return list.sort((a, b) => {
-      const aRated = a.rating !== null && a.rating !== undefined
-      const bRated = b.rating !== null && b.rating !== undefined
+      if (a.isInterlude && !b.isInterlude) return 1
+      if (!a.isInterlude && b.isInterlude) return -1
+      const aRated = !a.isInterlude && a.rating !== null && a.rating !== undefined
+      const bRated = !b.isInterlude && b.rating !== null && b.rating !== undefined
       if (aRated && !bRated) return -1
       if (!aRated && bRated) return 1
       if (aRated && bRated && b.rating !== a.rating) {
@@ -155,12 +162,37 @@ async function handleRate(track, value) {
     track.rankOrder = res.track.rankOrder
     album.value.averageRating = res.albumSummary.averageRating
     album.value.ratedCount = res.albumSummary.ratedCount
+    album.value.trackCount = res.albumSummary.trackCount
+    album.value.countedTracks = res.albumSummary.countedTracks
     album.value.inQueue = res.albumSummary.inQueue
   } catch (err) {
     track.rating = previousRating
     track.rankOrder = previousRankOrder
     recomputeLocalAverage()
     ratingError.value = err.message || 'Could not save rating.'
+  }
+}
+
+async function handleToggleInterlude(track) {
+  if (IS_STATIC_SITE) return
+  ratingError.value = ''
+  const nextVal = !track.isInterlude
+  const prevVal = track.isInterlude
+
+  track.isInterlude = nextVal
+  recomputeLocalAverage()
+
+  try {
+    const res = await api.setTrackInterlude(track.id, nextVal)
+    track.isInterlude = res.track.isInterlude
+    album.value.averageRating = res.albumSummary.averageRating
+    album.value.ratedCount = res.albumSummary.ratedCount
+    album.value.trackCount = res.albumSummary.trackCount
+    album.value.countedTracks = res.albumSummary.countedTracks
+  } catch (err) {
+    track.isInterlude = prevVal
+    recomputeLocalAverage()
+    ratingError.value = err.message || 'Could not update interlude status.'
   }
 }
 
@@ -245,13 +277,18 @@ function resetDragState() {
 
 function recomputeLocalAverage() {
   if (!album.value) return
-  const rated = album.value.tracks.filter((t) => t.rating !== null && t.rating !== undefined)
+  const eligible = album.value.tracks.filter((t) => !t.isInterlude)
+  const rated = eligible.filter((t) => t.rating !== null && t.rating !== undefined)
+  album.value.trackCount = eligible.length
   album.value.ratedCount = rated.length
   if (rated.length === 0) {
     album.value.averageRating = null
+    album.value.countedTracks = 0
   } else {
-    const sum = rated.reduce((acc, t) => acc + t.rating, 0)
-    album.value.averageRating = Number((sum / rated.length).toFixed(2))
+    const topRated = [...rated].sort((a, b) => b.rating - a.rating).slice(0, 12)
+    const sum = topRated.reduce((acc, t) => acc + t.rating, 0)
+    album.value.averageRating = Number((sum / topRated.length).toFixed(2))
+    album.value.countedTracks = topRated.length
   }
 }
 
@@ -347,6 +384,9 @@ onMounted(loadAlbum)
 
               <div class="score-progress">
                 <span v-if="album.inQueue">Haven't listened yet</span>
+                <span v-else-if="album.ratedCount > 12">
+                  Top 12 of {{ album.ratedCount }} rated ({{ album.trackCount }} songs)
+                </span>
                 <span v-else-if="album.trackCount > 0">
                   {{ album.ratedCount }} of {{ album.trackCount }} songs rated
                 </span>
@@ -372,7 +412,7 @@ onMounted(loadAlbum)
             </button>
 
             <button
-              v-if="!IS_STATIC_SITE && album.tracks.length >= 2"
+              v-if="!IS_STATIC_SITE && eligibleTrackCount >= 2"
               class="btn-battle"
               @click="showBattleModal = true"
             >
@@ -440,7 +480,8 @@ onMounted(loadAlbum)
             :key="track.id"
             class="track-row"
             :class="{
-              rated: track.rating !== null,
+              rated: !track.isInterlude && track.rating !== null,
+              interlude: track.isInterlude,
               draggable: isTrackDraggable(track),
               dragging: draggingTrackId === track.id,
               'drop-before': dragOverTrackId === track.id && dragOverPosition === 'before',
@@ -483,25 +524,46 @@ onMounted(loadAlbum)
               </span>
             </div>
 
-            <div v-if="!IS_STATIC_SITE" class="rating-controls" role="group" :aria-label="`Rate ${track.title}`">
+            <div v-if="!IS_STATIC_SITE" class="track-actions">
               <button
-                v-for="item in RATING_CRITERIA"
-                :key="item.value"
-                class="rate-btn"
-                :class="{
-                  selected: track.rating === item.value,
-                  filled: track.rating !== null && item.value <= track.rating,
-                }"
+                class="interlude-btn"
+                :class="{ active: track.isInterlude }"
                 :title="
-                  track.rating === item.value
-                    ? 'Click to clear rating'
-                    : `${item.value}: ${item.label}`
+                  track.isInterlude
+                    ? 'Marked as interlude/skit (excluded from album rating) — click to restore'
+                    : 'Mark as interlude, skit, intro, or outro (excluded from album rating)'
                 "
-                @click="handleRate(track, item.value)"
+                @click="handleToggleInterlude(track)"
               >
-                {{ item.value }}
+                {{ track.isInterlude ? 'Interlude ✓' : 'Interlude' }}
               </button>
+
+              <div
+                v-if="!track.isInterlude"
+                class="rating-controls"
+                role="group"
+                :aria-label="`Rate ${track.title}`"
+              >
+                <button
+                  v-for="item in RATING_CRITERIA"
+                  :key="item.value"
+                  class="rate-btn"
+                  :class="{
+                    selected: track.rating === item.value,
+                    filled: track.rating !== null && item.value <= track.rating,
+                  }"
+                  :title="
+                    track.rating === item.value
+                      ? 'Click to clear rating'
+                      : `${item.value}: ${item.label}`
+                  "
+                  @click="handleRate(track, item.value)"
+                >
+                  {{ item.value }}
+                </button>
+              </div>
             </div>
+            <span v-else-if="track.isInterlude" class="static-interlude-badge">Interlude</span>
             <span
               v-else-if="track.rating !== null"
               class="static-rating-badge"
@@ -871,6 +933,64 @@ onMounted(loadAlbum)
 .track-row:hover {
   background: var(--bg-surface-hover);
   border-color: var(--border-strong);
+}
+
+.track-row.interlude {
+  background: rgba(247, 241, 230, 0.55);
+}
+
+.track-row.interlude .track-title {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.track-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.interlude-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.track-row:hover .interlude-btn,
+.interlude-btn:focus-visible,
+.interlude-btn.active {
+  opacity: 1;
+}
+
+.interlude-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background: rgba(94, 62, 32, 0.06);
+}
+
+.interlude-btn.active {
+  color: var(--text-secondary);
+  background: var(--bg-surface-alt);
+  border-color: var(--border-strong);
+  font-weight: 600;
+}
+
+.static-interlude-badge {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  flex-shrink: 0;
 }
 
 .track-row.draggable {

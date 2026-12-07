@@ -34,6 +34,7 @@ export function createDatabase(dbPath = DEFAULT_DB_PATH) {
       duration_ms INTEGER,
       rating INTEGER CHECK (rating IS NULL OR (rating >= 1 AND rating <= 5)),
       rank_order INTEGER,
+      is_interlude INTEGER NOT NULL DEFAULT 0,
       FOREIGN KEY (album_id) REFERENCES albums(id) ON DELETE CASCADE
     );
 
@@ -70,6 +71,9 @@ export function createDatabase(dbPath = DEFAULT_DB_PATH) {
   const trackColumns = db.prepare('PRAGMA table_info(tracks)').all()
   if (!trackColumns.some((col) => col.name === 'rank_order')) {
     db.exec('ALTER TABLE tracks ADD COLUMN rank_order INTEGER')
+  }
+  if (!trackColumns.some((col) => col.name === 'is_interlude')) {
+    db.exec('ALTER TABLE tracks ADD COLUMN is_interlude INTEGER NOT NULL DEFAULT 0')
   }
 
   return db

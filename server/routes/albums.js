@@ -1,6 +1,7 @@
 import { Router } from 'express'
+import { compareAlbumsForShelf, computeAlbumRatingStats } from '../services/ratings.js'
 
-function formatAlbumRow(row) {
+function formatAlbumRow(row, stats) {
   return {
     id: row.id,
     externalId: row.external_id,
@@ -10,9 +11,10 @@ function formatAlbumRow(row) {
     coverUrl: row.cover_url,
     inQueue: Boolean(row.in_queue),
     createdAt: row.created_at,
-    averageRating: row.average_rating !== null ? Number(Number(row.average_rating).toFixed(2)) : null,
-    ratedCount: row.rated_count,
-    trackCount: row.track_count,
+    averageRating: stats.averageRating,
+    ratedCount: stats.ratedCount,
+    trackCount: stats.trackCount,
+    countedTracks: stats.countedTracks,
   }
 }
 
@@ -26,43 +28,74 @@ function formatTrackRow(row) {
     durationMs: row.duration_ms,
     rating: row.rating,
     rankOrder: row.rank_order ?? null,
+    isInterlude: Boolean(row.is_interlude),
   }
 }
 
 export function createAlbumsRouter({ db, itunes }) {
   const router = Router()
 
-  const albumSummarySelect = `
-    SELECT
-      a.id,
-      a.external_id,
-      a.title,
-      a.artist,
-      a.release_year,
-      a.cover_url,
-      a.in_queue,
-      a.created_at,
-      AVG(t.rating) AS average_rating,
-      COUNT(t.rating) AS rated_count,
-      COUNT(t.id) AS track_count
-    FROM albums a
-    LEFT JOIN tracks t ON t.album_id = a.id
-  `
+  function getAllAlbumsWithStats() {
+    const albumRows = db
+      .prepare(
+        `SELECT id, external_id, title, artist, release_year, cover_url, in_queue, created_at
+         FROM albums`
+      )
+      .all()
 
-  function getAlbumWithTracks(albumId) {
+    const allTrackRows = db
+      .prepare(
+        `SELECT id, album_id, disc_number, track_number, title, duration_ms, rating, rank_order, is_interlude
+         FROM tracks`
+      )
+      .all()
+
+    const tracksByAlbum = new Map()
+    for (const row of allTrackRows) {
+      const formatted = formatTrackRow(row)
+      if (!tracksByAlbum.has(formatted.albumId)) {
+        tracksByAlbum.set(formatted.albumId, [])
+      }
+      tracksByAlbum.get(formatted.albumId).push(formatted)
+    }
+
+    return albumRows
+      .map((row) => {
+        const stats = computeAlbumRatingStats(tracksByAlbum.get(row.id) || [])
+        return formatAlbumRow(row, stats)
+      })
+      .sort(compareAlbumsForShelf)
+  }
+
+  function getAlbumSummary(albumId) {
     const albumRow = db
-      .prepare(`${albumSummarySelect} WHERE a.id = ? GROUP BY a.id`)
+      .prepare(
+        `SELECT id, external_id, title, artist, release_year, cover_url, in_queue, created_at
+         FROM albums WHERE id = ?`
+      )
       .get(albumId)
     if (!albumRow) return null
 
     const trackRows = db
       .prepare(
-        `SELECT id, album_id, disc_number, track_number, title, duration_ms, rating, rank_order
+        `SELECT id, album_id, disc_number, track_number, title, duration_ms, rating, rank_order, is_interlude
          FROM tracks
          WHERE album_id = ?
          ORDER BY disc_number ASC, track_number ASC, id ASC`
       )
       .all(albumId)
+      .map(formatTrackRow)
+
+    const stats = computeAlbumRatingStats(trackRows)
+    return {
+      summary: formatAlbumRow(albumRow, stats),
+      tracks: trackRows,
+    }
+  }
+
+  function getAlbumWithTracks(albumId) {
+    const data = getAlbumSummary(albumId)
+    if (!data) return null
 
     const battleRows = db
       .prepare(
@@ -88,27 +121,15 @@ export function createAlbumsRouter({ db, itunes }) {
         : null
 
     return {
-      ...formatAlbumRow(albumRow),
-      tracks: trackRows.map(formatTrackRow),
+      ...data.summary,
+      tracks: data.tracks,
       battleRanking,
     }
   }
 
-  // List all albums sorted by rating DESC, unranked last
+  // List all albums sorted by top-12 rating DESC, artist ASC, unranked last
   router.get('/albums', (_req, res) => {
-    const rows = db
-      .prepare(
-        `${albumSummarySelect}
-         GROUP BY a.id
-         ORDER BY
-           CASE WHEN AVG(t.rating) IS NULL THEN 1 ELSE 0 END ASC,
-           AVG(t.rating) DESC,
-           a.artist COLLATE NOCASE ASC,
-           a.title COLLATE NOCASE ASC`
-      )
-      .all()
-
-    res.json({ albums: rows.map(formatAlbumRow) })
+    res.json({ albums: getAllAlbumsWithStats() })
   })
 
   // Get single album + tracklist
@@ -277,17 +298,51 @@ export function createAlbumsRouter({ db, itunes }) {
 
     const updatedTrack = db
       .prepare(
-        'SELECT id, album_id, disc_number, track_number, title, duration_ms, rating, rank_order FROM tracks WHERE id = ?'
+        'SELECT id, album_id, disc_number, track_number, title, duration_ms, rating, rank_order, is_interlude FROM tracks WHERE id = ?'
       )
       .get(trackId)
 
-    const summaryRow = db
-      .prepare(`${albumSummarySelect} WHERE a.id = ? GROUP BY a.id`)
-      .get(existingTrack.album_id)
+    const { summary } = getAlbumSummary(existingTrack.album_id)
 
     res.json({
       track: formatTrackRow(updatedTrack),
-      albumSummary: formatAlbumRow(summaryRow),
+      albumSummary: summary,
+    })
+  })
+
+  // Toggle whether a track is an interlude/skit/intro/outro (excluded from album rating)
+  router.patch('/tracks/:id/interlude', (req, res) => {
+    const trackId = Number.parseInt(req.params.id, 10)
+    if (Number.isNaN(trackId)) {
+      return res.status(400).json({ error: 'Invalid track id' })
+    }
+
+    const { isInterlude } = req.body || {}
+    if (typeof isInterlude !== 'boolean') {
+      return res.status(400).json({ error: 'isInterlude must be a boolean.' })
+    }
+
+    const existingTrack = db
+      .prepare('SELECT id, album_id FROM tracks WHERE id = ?')
+      .get(trackId)
+
+    if (!existingTrack) {
+      return res.status(404).json({ error: 'Track not found' })
+    }
+
+    db.prepare('UPDATE tracks SET is_interlude = ? WHERE id = ?').run(isInterlude ? 1 : 0, trackId)
+
+    const updatedTrack = db
+      .prepare(
+        'SELECT id, album_id, disc_number, track_number, title, duration_ms, rating, rank_order, is_interlude FROM tracks WHERE id = ?'
+      )
+      .get(trackId)
+
+    const { summary } = getAlbumSummary(existingTrack.album_id)
+
+    res.json({
+      track: formatTrackRow(updatedTrack),
+      albumSummary: summary,
     })
   })
 
@@ -451,10 +506,7 @@ export function createAlbumsRouter({ db, itunes }) {
   }
 
   function resolveDailyChoice(dateKey, { reroll = false } = {}) {
-    const allAlbums = db
-      .prepare(`${albumSummarySelect} GROUP BY a.id`)
-      .all()
-      .map(formatAlbumRow)
+    const allAlbums = getAllAlbumsWithStats()
 
     const byId = new Map(allAlbums.map((a) => [a.id, a]))
     const revisitPool = allAlbums.filter((a) => !a.inQueue)
