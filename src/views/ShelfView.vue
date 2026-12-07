@@ -25,16 +25,28 @@ function getLocalDateKey() {
   return `${y}-${m}-${d}`
 }
 
+function compareByArtistThenTitle(a, b) {
+  const artistCmp = a.artist.localeCompare(b.artist, undefined, { sensitivity: 'base' })
+  if (artistCmp !== 0) return artistCmp
+  return a.title.localeCompare(b.title, undefined, { sensitivity: 'base' })
+}
+
 const rankedAlbums = computed(() =>
-  albums.value.filter((a) => a.averageRating !== null && a.averageRating !== undefined)
+  albums.value
+    .filter((a) => a.averageRating !== null && a.averageRating !== undefined)
+    .sort((a, b) => b.averageRating - a.averageRating || compareByArtistThenTitle(a, b))
 )
 
 const unrankedAlbums = computed(() =>
-  albums.value.filter((a) => (a.averageRating === null || a.averageRating === undefined) && !a.inQueue)
+  albums.value
+    .filter((a) => (a.averageRating === null || a.averageRating === undefined) && !a.inQueue)
+    .sort(compareByArtistThenTitle)
 )
 
 const queuedAlbums = computed(() =>
-  albums.value.filter((a) => (a.averageRating === null || a.averageRating === undefined) && a.inQueue)
+  albums.value
+    .filter((a) => (a.averageRating === null || a.averageRating === undefined) && a.inQueue)
+    .sort(compareByArtistThenTitle)
 )
 
 function openAddModal(inQueue = false) {

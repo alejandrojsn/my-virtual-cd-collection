@@ -38,6 +38,7 @@ const albumRows = db
      ORDER BY
        CASE WHEN AVG(t.rating) IS NULL THEN 1 ELSE 0 END ASC,
        AVG(t.rating) DESC,
+       a.artist COLLATE NOCASE ASC,
        a.title COLLATE NOCASE ASC`
   )
   .all()
