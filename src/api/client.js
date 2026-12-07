@@ -4,7 +4,9 @@ let cachedSnapshotPromise = null
 
 async function loadStaticSnapshot() {
   if (!cachedSnapshotPromise) {
-    cachedSnapshotPromise = fetch('./collection-data.json').then(async (res) => {
+    cachedSnapshotPromise = fetch(`./collection-data.json?t=${Date.now()}`, {
+      cache: 'no-store',
+    }).then(async (res) => {
       if (!res.ok) throw new Error('Could not load collection snapshot.')
       return res.json()
     })
