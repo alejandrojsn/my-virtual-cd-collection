@@ -66,6 +66,7 @@ const ratingTier = computed(() => {
               :alt="`${album.title} cover`"
               class="jewel-cover"
               loading="lazy"
+              decoding="async"
             />
             <div v-else class="jewel-placeholder">
               <span class="disc-icon">◎</span>
@@ -95,6 +96,7 @@ const ratingTier = computed(() => {
   flex-direction: column;
   width: 100%;
   min-width: 0;
+  contain: layout style;
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -233,9 +235,8 @@ const ratingTier = computed(() => {
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  background: rgba(34, 22, 12, 0.78);
+  background: rgba(34, 22, 12, 0.88);
   color: #fff8ee;
-  backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
@@ -247,7 +248,6 @@ const ratingTier = computed(() => {
   border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 700;
-  backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
@@ -258,23 +258,23 @@ const ratingTier = computed(() => {
 }
 
 .tier-warm {
-  background: rgba(36, 24, 14, 0.82);
+  background: rgba(36, 24, 14, 0.9);
   color: #f9d48b;
 }
 
 .tier-muted {
-  background: rgba(36, 24, 14, 0.8);
+  background: rgba(36, 24, 14, 0.88);
   color: #e8d9c7;
 }
 
 .tier-unranked {
-  background: rgba(36, 24, 14, 0.72);
+  background: rgba(36, 24, 14, 0.84);
   color: #d7c5b0;
   font-weight: 500;
 }
 
 .tier-queue {
-  background: rgba(54, 78, 92, 0.88);
+  background: rgba(54, 78, 92, 0.92);
   color: #e6f2f8;
   border-color: rgba(210, 234, 246, 0.35);
   font-weight: 600;

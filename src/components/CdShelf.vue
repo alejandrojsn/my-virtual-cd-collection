@@ -200,6 +200,8 @@ function handleLabelClick(event, album) {
   position: relative;
   display: flex;
   flex-direction: column;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 330px;
 }
 
 .bay-interior {
@@ -338,6 +340,7 @@ function handleLabelClick(event, album) {
   background: rgba(252, 246, 236, 0.88);
   border: 1px solid rgba(110, 72, 36, 0.16);
   box-shadow: 0 2px 6px rgba(64, 38, 15, 0.14);
+  contain: layout style;
   transition: background 0.15s ease, transform 0.15s ease;
 }
 

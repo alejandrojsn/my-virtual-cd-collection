@@ -44,11 +44,19 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background: linear-gradient(180deg, var(--bg-page-top) 0%, var(--bg-page) 100%);
-  background-attachment: fixed;
+  background: var(--bg-page);
   color: var(--text-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--bg-page-top) 0%, var(--bg-page) 100%);
 }
 
 a {

@@ -32,15 +32,16 @@ const stageStyle = computed(() => {
             <div class="tray-rib-left" aria-hidden="true"></div>
             <div class="tray-well">
               <div class="cd-disc" :class="{ spinning: cdOpenState.phase === 'open' || cdOpenState.phase === 'fade' }">
-                <div class="cd-rainbow" aria-hidden="true"></div>
                 <div class="cd-art-ring" aria-hidden="true">
                   <img
                     v-if="cdOpenState.album.coverUrl"
                     :src="cdOpenState.album.coverUrl"
                     alt=""
                     class="cd-label-art"
+                    decoding="async"
                   />
                 </div>
+                <div class="cd-rainbow" aria-hidden="true"></div>
                 <div class="cd-sheen-sweep" aria-hidden="true"></div>
                 <div class="cd-clamp-ring" aria-hidden="true"></div>
                 <div class="cd-center-hole" aria-hidden="true">
@@ -198,12 +199,13 @@ const stageStyle = computed(() => {
   overflow: hidden;
   background: #d8d4ce;
   box-shadow:
-    0 4px 14px rgba(0, 0, 0, 0.6),
+    0 3px 10px rgba(0, 0, 0, 0.55),
     inset 0 0 0 1px rgba(255, 255, 255, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
   transform: rotate(-18deg);
+  will-change: transform;
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -211,21 +213,19 @@ const stageStyle = computed(() => {
   transform: rotate(38deg);
 }
 
-/* Subtle printed album-art disc face with translucent metallic sheen */
+/* Subtle printed album-art disc face layered beneath translucent metallic sheen */
 .cd-art-ring {
   position: absolute;
   inset: 0;
   border-radius: 50%;
   overflow: hidden;
-  opacity: 0.42;
-  mix-blend-mode: multiply;
+  opacity: 0.48;
 }
 
 .cd-label-art {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(1.15) contrast(1.05);
 }
 
 /* Iridescent holographic CD reflections */
@@ -233,6 +233,7 @@ const stageStyle = computed(() => {
   position: absolute;
   inset: 0;
   border-radius: 50%;
+  opacity: 0.74;
   background:
     conic-gradient(
       from 25deg,
@@ -320,6 +321,7 @@ const stageStyle = computed(() => {
   transform-origin: left center;
   transform-style: preserve-3d;
   transform: rotateY(0deg);
+  will-change: transform;
   transition: transform 0.52s cubic-bezier(0.26, 0.9, 0.28, 1);
   z-index: 4;
 }
@@ -401,11 +403,11 @@ const stageStyle = computed(() => {
 /* Inside of the Front Cover (Booklet Liner Notes) */
 .lid-inside {
   transform: rotateY(180deg);
-  background: #1c1611;
+  background: radial-gradient(circle at 50% 40%, #2d2219 0%, #15100c 100%);
   border: 1px solid rgba(255, 255, 255, 0.28);
   box-shadow:
-    inset 0 0 24px rgba(0, 0, 0, 0.6),
-    -14px 18px 34px rgba(14, 8, 3, 0.5);
+    inset 0 0 20px rgba(0, 0, 0, 0.55),
+    -10px 12px 24px rgba(14, 8, 3, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -416,15 +418,14 @@ const stageStyle = computed(() => {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  opacity: 0.26;
+  opacity: 0.16;
 }
 
 .inside-blur-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: blur(16px) saturate(1.1);
-  transform: scale(1.15);
+  transform: scale(1.06);
 }
 
 .inside-content {
