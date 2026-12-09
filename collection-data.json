@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T05:36:53.737Z",
+  "generatedAt": "2026-12-09T03:43:46.602Z",
   "albums": [
     {
       "id": 1,
@@ -10,7 +10,7 @@
       "coverUrl": "https://cdn-images.dzcdn.net/images/cover/523ac3e61759f365b9306fc44dd53eea/1000x1000-000000-80-0-0.jpg",
       "inQueue": false,
       "createdAt": "2026-12-06 22:44:11",
-      "averageRating": 4.44,
+      "averageRating": 4.56,
       "ratedCount": 9,
       "trackCount": 9,
       "countedTracks": 9,
@@ -78,7 +78,7 @@
           "title": "At The Door",
           "durationMs": 310000,
           "rating": 4,
-          "rankOrder": 3,
+          "rankOrder": null,
           "isInterlude": false
         },
         {
@@ -88,8 +88,8 @@
           "trackNumber": 7,
           "title": "Why Are Sundays So Depressing",
           "durationMs": 275000,
-          "rating": 4,
-          "rankOrder": 1,
+          "rating": 5,
+          "rankOrder": null,
           "isInterlude": false
         },
         {
@@ -332,7 +332,7 @@
           "title": "Migraine",
           "durationMs": 239000,
           "rating": 4,
-          "rankOrder": null,
+          "rankOrder": 0,
           "isInterlude": false
         },
         {
@@ -365,7 +365,7 @@
           "title": "Semi-Automatic",
           "durationMs": 253000,
           "rating": 4,
-          "rankOrder": null,
+          "rankOrder": 2,
           "isInterlude": false
         },
         {
@@ -398,7 +398,7 @@
           "title": "Fake You Out",
           "durationMs": 231000,
           "rating": 4,
-          "rankOrder": null,
+          "rankOrder": 1,
           "isInterlude": false
         },
         {
@@ -431,11 +431,478 @@
           "title": "Truce",
           "durationMs": 142000,
           "rating": 4,
+          "rankOrder": 4,
+          "isInterlude": false
+        }
+      ],
+      "battleRanking": {
+        "completedAt": "2026-12-08 03:13:46",
+        "entries": [
+          {
+            "trackId": 101,
+            "elo": 1064,
+            "wins": 4,
+            "losses": 0,
+            "rankPosition": 1
+          },
+          {
+            "trackId": 98,
+            "elo": 1048,
+            "wins": 4,
+            "losses": 1,
+            "rankPosition": 2
+          },
+          {
+            "trackId": 106,
+            "elo": 1032,
+            "wins": 4,
+            "losses": 2,
+            "rankPosition": 3
+          },
+          {
+            "trackId": 107,
+            "elo": 1032,
+            "wins": 4,
+            "losses": 2,
+            "rankPosition": 4
+          },
+          {
+            "trackId": 97,
+            "elo": 1000,
+            "wins": 3,
+            "losses": 3,
+            "rankPosition": 5
+          },
+          {
+            "trackId": 99,
+            "elo": 1000,
+            "wins": 3,
+            "losses": 3,
+            "rankPosition": 6
+          },
+          {
+            "trackId": 105,
+            "elo": 1000,
+            "wins": 3,
+            "losses": 3,
+            "rankPosition": 7
+          },
+          {
+            "trackId": 102,
+            "elo": 984,
+            "wins": 2,
+            "losses": 3,
+            "rankPosition": 8
+          },
+          {
+            "trackId": 103,
+            "elo": 968,
+            "wins": 1,
+            "losses": 3,
+            "rankPosition": 9
+          },
+          {
+            "trackId": 108,
+            "elo": 968,
+            "wins": 1,
+            "losses": 3,
+            "rankPosition": 10
+          },
+          {
+            "trackId": 100,
+            "elo": 952,
+            "wins": 1,
+            "losses": 4,
+            "rankPosition": 11
+          },
+          {
+            "trackId": 104,
+            "elo": 952,
+            "wins": 0,
+            "losses": 3,
+            "rankPosition": 12
+          }
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "externalId": "1346746",
+      "title": "Meteora",
+      "artist": "Linkin Park",
+      "releaseYear": 2003,
+      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/882448ab63952aa16e502c82db2df160/1000x1000-000000-80-0-0.jpg",
+      "inQueue": false,
+      "createdAt": "2026-12-07 01:06:58",
+      "averageRating": 4.36,
+      "ratedCount": 11,
+      "trackCount": 11,
+      "countedTracks": 11,
+      "tracks": [
+        {
+          "id": 451,
+          "albumId": 36,
+          "discNumber": 1,
+          "trackNumber": 1,
+          "title": "Foreword",
+          "durationMs": 13000,
+          "rating": null,
           "rankOrder": null,
+          "isInterlude": true
+        },
+        {
+          "id": 452,
+          "albumId": 36,
+          "discNumber": 1,
+          "trackNumber": 2,
+          "title": "Don't Stay",
+          "durationMs": 187000,
+          "rating": 4.5,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 453,
+          "albumId": 36,
+          "discNumber": 1,
+          "trackNumber": 3,
+          "title": "Somewhere I Belong",
+          "durationMs": 213000,
+          "rating": 5,
+          "rankOrder": 2,
+          "isInterlude": false
+        },
+        {
+          "id": 454,
+          "albumId": 36,
+          "discNumber": 1,
+          "trackNumber": 4,
+          "title": "Lying from You",
+          "durationMs": 175000,
+          "rating": 4,
+          "rankOrder": 1,
+          "isInterlude": false
+        },
+        {
+          "id": 455,
+          "albumId": 36,
+          "discNumber": 1,
+          "trackNumber": 5,
+          "title": "Hit the Floor",
+          "durationMs": 164000,
+          "rating": 4,
+          "rankOrder": 2,
+          "isInterlude": false
+        },
+        {
+          "id": 456,
+          "albumId": 36,
+          "discNumber": 1,
+          "trackNumber": 6,
+          "title": "Easier to Run",
+          "durationMs": 204000,
+          "rating": 5,
+          "rankOrder": 3,
+          "isInterlude": false
+        },
+        {
+          "id": 457,
+          "albumId": 36,
+          "discNumber": 1,
+          "trackNumber": 7,
+          "title": "Faint",
+          "durationMs": 162000,
+          "rating": 4.5,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 458,
+          "albumId": 36,
+          "discNumber": 1,
+          "trackNumber": 8,
+          "title": "Figure.09",
+          "durationMs": 197000,
+          "rating": 4,
+          "rankOrder": 0,
+          "isInterlude": false
+        },
+        {
+          "id": 459,
+          "albumId": 36,
+          "discNumber": 1,
+          "trackNumber": 9,
+          "title": "Breaking the Habit",
+          "durationMs": 196000,
+          "rating": 5,
+          "rankOrder": 0,
+          "isInterlude": false
+        },
+        {
+          "id": 460,
+          "albumId": 36,
+          "discNumber": 1,
+          "trackNumber": 10,
+          "title": "From the Inside",
+          "durationMs": 175000,
+          "rating": 4,
+          "rankOrder": 3,
+          "isInterlude": false
+        },
+        {
+          "id": 461,
+          "albumId": 36,
+          "discNumber": 1,
+          "trackNumber": 11,
+          "title": "Nobody's Listening",
+          "durationMs": 178000,
+          "rating": 3,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 462,
+          "albumId": 36,
+          "discNumber": 1,
+          "trackNumber": 12,
+          "title": "Session",
+          "durationMs": 144000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": true
+        },
+        {
+          "id": 463,
+          "albumId": 36,
+          "discNumber": 1,
+          "trackNumber": 13,
+          "title": "Numb",
+          "durationMs": 187000,
+          "rating": 5,
+          "rankOrder": 1,
           "isInterlude": false
         }
       ],
       "battleRanking": null
+    },
+    {
+      "id": 3,
+      "externalId": "101618",
+      "title": "Is This It",
+      "artist": "The Strokes",
+      "releaseYear": 2001,
+      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/700f0375d5ac8570f16a2c7eb128303f/1000x1000-000000-80-0-0.jpg",
+      "inQueue": false,
+      "createdAt": "2026-12-06 23:32:35",
+      "averageRating": 4.36,
+      "ratedCount": 11,
+      "trackCount": 11,
+      "countedTracks": 11,
+      "tracks": [
+        {
+          "id": 16,
+          "albumId": 3,
+          "discNumber": 1,
+          "trackNumber": 1,
+          "title": "Is This It",
+          "durationMs": 150000,
+          "rating": 5,
+          "rankOrder": 6,
+          "isInterlude": false
+        },
+        {
+          "id": 17,
+          "albumId": 3,
+          "discNumber": 1,
+          "trackNumber": 2,
+          "title": "The Modern Age",
+          "durationMs": 207000,
+          "rating": 3,
+          "rankOrder": 2,
+          "isInterlude": false
+        },
+        {
+          "id": 18,
+          "albumId": 3,
+          "discNumber": 1,
+          "trackNumber": 3,
+          "title": "Soma",
+          "durationMs": 153000,
+          "rating": 5,
+          "rankOrder": 1,
+          "isInterlude": false
+        },
+        {
+          "id": 19,
+          "albumId": 3,
+          "discNumber": 1,
+          "trackNumber": 4,
+          "title": "Barely Legal",
+          "durationMs": 234000,
+          "rating": 5,
+          "rankOrder": 4,
+          "isInterlude": false
+        },
+        {
+          "id": 20,
+          "albumId": 3,
+          "discNumber": 1,
+          "trackNumber": 5,
+          "title": "Someday",
+          "durationMs": 183000,
+          "rating": 5,
+          "rankOrder": 2,
+          "isInterlude": false
+        },
+        {
+          "id": 21,
+          "albumId": 3,
+          "discNumber": 1,
+          "trackNumber": 6,
+          "title": "Alone, Together",
+          "durationMs": 188000,
+          "rating": 3,
+          "rankOrder": 1,
+          "isInterlude": false
+        },
+        {
+          "id": 22,
+          "albumId": 3,
+          "discNumber": 1,
+          "trackNumber": 7,
+          "title": "Last Nite",
+          "durationMs": 192000,
+          "rating": 5,
+          "rankOrder": 3,
+          "isInterlude": false
+        },
+        {
+          "id": 23,
+          "albumId": 3,
+          "discNumber": 1,
+          "trackNumber": 8,
+          "title": "Hard To Explain",
+          "durationMs": 223000,
+          "rating": 5,
+          "rankOrder": 0,
+          "isInterlude": false
+        },
+        {
+          "id": 24,
+          "albumId": 3,
+          "discNumber": 1,
+          "trackNumber": 9,
+          "title": "New York City Cops",
+          "durationMs": 210000,
+          "rating": 5,
+          "rankOrder": 5,
+          "isInterlude": false
+        },
+        {
+          "id": 25,
+          "albumId": 3,
+          "discNumber": 1,
+          "trackNumber": 10,
+          "title": "Trying Your Luck",
+          "durationMs": 202000,
+          "rating": 3,
+          "rankOrder": 0,
+          "isInterlude": false
+        },
+        {
+          "id": 26,
+          "albumId": 3,
+          "discNumber": 1,
+          "trackNumber": 11,
+          "title": "Take It Or Leave It",
+          "durationMs": 194000,
+          "rating": 4,
+          "rankOrder": null,
+          "isInterlude": false
+        }
+      ],
+      "battleRanking": {
+        "completedAt": "2026-12-07 00:54:11",
+        "entries": [
+          {
+            "trackId": 18,
+            "elo": 1078,
+            "wins": 5,
+            "losses": 0,
+            "rankPosition": 1
+          },
+          {
+            "trackId": 23,
+            "elo": 1063,
+            "wins": 5,
+            "losses": 1,
+            "rankPosition": 2
+          },
+          {
+            "trackId": 20,
+            "elo": 1046,
+            "wins": 5,
+            "losses": 2,
+            "rankPosition": 3
+          },
+          {
+            "trackId": 22,
+            "elo": 1032,
+            "wins": 5,
+            "losses": 3,
+            "rankPosition": 4
+          },
+          {
+            "trackId": 19,
+            "elo": 1000,
+            "wins": 4,
+            "losses": 4,
+            "rankPosition": 5
+          },
+          {
+            "trackId": 16,
+            "elo": 999,
+            "wins": 4,
+            "losses": 4,
+            "rankPosition": 6
+          },
+          {
+            "trackId": 24,
+            "elo": 985,
+            "wins": 4,
+            "losses": 5,
+            "rankPosition": 7
+          },
+          {
+            "trackId": 26,
+            "elo": 970,
+            "wins": 3,
+            "losses": 5,
+            "rankPosition": 8
+          },
+          {
+            "trackId": 25,
+            "elo": 968,
+            "wins": 2,
+            "losses": 4,
+            "rankPosition": 9
+          },
+          {
+            "trackId": 21,
+            "elo": 938,
+            "wins": 1,
+            "losses": 5,
+            "rankPosition": 10
+          },
+          {
+            "trackId": 17,
+            "elo": 921,
+            "wins": 0,
+            "losses": 5,
+            "rankPosition": 11
+          }
+        ]
+      }
     },
     {
       "id": 2,
@@ -514,177 +981,6 @@
           "title": "Livewire",
           "durationMs": 194000,
           "rating": 4,
-          "rankOrder": null,
-          "isInterlude": false
-        }
-      ],
-      "battleRanking": null
-    },
-    {
-      "id": 11,
-      "externalId": "10236282",
-      "title": "Blurryface",
-      "artist": "Twenty One Pilots",
-      "releaseYear": 2015,
-      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/dbbde1014cda9b101412a8e27add0ad2/1000x1000-000000-80-0-0.jpg",
-      "inQueue": false,
-      "createdAt": "2026-12-07 01:01:00",
-      "averageRating": 4.33,
-      "ratedCount": 14,
-      "trackCount": 14,
-      "countedTracks": 12,
-      "tracks": [
-        {
-          "id": 109,
-          "albumId": 11,
-          "discNumber": 1,
-          "trackNumber": 1,
-          "title": "Heavydirtysoul",
-          "durationMs": 234000,
-          "rating": 5,
-          "rankOrder": 4,
-          "isInterlude": false
-        },
-        {
-          "id": 110,
-          "albumId": 11,
-          "discNumber": 1,
-          "trackNumber": 2,
-          "title": "Stressed Out",
-          "durationMs": 202000,
-          "rating": 5,
-          "rankOrder": 0,
-          "isInterlude": false
-        },
-        {
-          "id": 111,
-          "albumId": 11,
-          "discNumber": 1,
-          "trackNumber": 3,
-          "title": "Ride",
-          "durationMs": 214000,
-          "rating": 5,
-          "rankOrder": 1,
-          "isInterlude": false
-        },
-        {
-          "id": 112,
-          "albumId": 11,
-          "discNumber": 1,
-          "trackNumber": 4,
-          "title": "Fairly Local",
-          "durationMs": 207000,
-          "rating": 2,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 113,
-          "albumId": 11,
-          "discNumber": 1,
-          "trackNumber": 5,
-          "title": "Tear in My Heart",
-          "durationMs": 188000,
-          "rating": 5,
-          "rankOrder": 2,
-          "isInterlude": false
-        },
-        {
-          "id": 114,
-          "albumId": 11,
-          "discNumber": 1,
-          "trackNumber": 6,
-          "title": "Lane Boy",
-          "durationMs": 253000,
-          "rating": 5,
-          "rankOrder": 3,
-          "isInterlude": false
-        },
-        {
-          "id": 115,
-          "albumId": 11,
-          "discNumber": 1,
-          "trackNumber": 7,
-          "title": "The Judge",
-          "durationMs": 297000,
-          "rating": 4,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 116,
-          "albumId": 11,
-          "discNumber": 1,
-          "trackNumber": 8,
-          "title": "Doubt",
-          "durationMs": 191000,
-          "rating": 4,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 117,
-          "albumId": 11,
-          "discNumber": 1,
-          "trackNumber": 9,
-          "title": "Polarize",
-          "durationMs": 226000,
-          "rating": 4,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 118,
-          "albumId": 11,
-          "discNumber": 1,
-          "trackNumber": 10,
-          "title": "We Don't Believe What's on TV",
-          "durationMs": 177000,
-          "rating": 3,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 119,
-          "albumId": 11,
-          "discNumber": 1,
-          "trackNumber": 11,
-          "title": "Message Man",
-          "durationMs": 240000,
-          "rating": 4,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 120,
-          "albumId": 11,
-          "discNumber": 1,
-          "trackNumber": 12,
-          "title": "Hometown",
-          "durationMs": 234000,
-          "rating": 5,
-          "rankOrder": 5,
-          "isInterlude": false
-        },
-        {
-          "id": 121,
-          "albumId": 11,
-          "discNumber": 1,
-          "trackNumber": 13,
-          "title": "Not Today",
-          "durationMs": 238000,
-          "rating": 3,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 122,
-          "albumId": 11,
-          "discNumber": 1,
-          "trackNumber": 14,
-          "title": "Goner",
-          "durationMs": 236000,
-          "rating": 3,
           "rankOrder": null,
           "isInterlude": false
         }
@@ -1012,6 +1308,177 @@
       "battleRanking": null
     },
     {
+      "id": 11,
+      "externalId": "10236282",
+      "title": "Blurryface",
+      "artist": "Twenty One Pilots",
+      "releaseYear": 2015,
+      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/dbbde1014cda9b101412a8e27add0ad2/1000x1000-000000-80-0-0.jpg",
+      "inQueue": false,
+      "createdAt": "2026-12-07 01:01:00",
+      "averageRating": 4.25,
+      "ratedCount": 14,
+      "trackCount": 14,
+      "countedTracks": 12,
+      "tracks": [
+        {
+          "id": 109,
+          "albumId": 11,
+          "discNumber": 1,
+          "trackNumber": 1,
+          "title": "Heavydirtysoul",
+          "durationMs": 234000,
+          "rating": 5,
+          "rankOrder": 4,
+          "isInterlude": false
+        },
+        {
+          "id": 110,
+          "albumId": 11,
+          "discNumber": 1,
+          "trackNumber": 2,
+          "title": "Stressed Out",
+          "durationMs": 202000,
+          "rating": 5,
+          "rankOrder": 0,
+          "isInterlude": false
+        },
+        {
+          "id": 111,
+          "albumId": 11,
+          "discNumber": 1,
+          "trackNumber": 3,
+          "title": "Ride",
+          "durationMs": 214000,
+          "rating": 5,
+          "rankOrder": 1,
+          "isInterlude": false
+        },
+        {
+          "id": 112,
+          "albumId": 11,
+          "discNumber": 1,
+          "trackNumber": 4,
+          "title": "Fairly Local",
+          "durationMs": 207000,
+          "rating": 2,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 113,
+          "albumId": 11,
+          "discNumber": 1,
+          "trackNumber": 5,
+          "title": "Tear in My Heart",
+          "durationMs": 188000,
+          "rating": 5,
+          "rankOrder": 2,
+          "isInterlude": false
+        },
+        {
+          "id": 114,
+          "albumId": 11,
+          "discNumber": 1,
+          "trackNumber": 6,
+          "title": "Lane Boy",
+          "durationMs": 253000,
+          "rating": 5,
+          "rankOrder": 3,
+          "isInterlude": false
+        },
+        {
+          "id": 115,
+          "albumId": 11,
+          "discNumber": 1,
+          "trackNumber": 7,
+          "title": "The Judge",
+          "durationMs": 297000,
+          "rating": 4,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 116,
+          "albumId": 11,
+          "discNumber": 1,
+          "trackNumber": 8,
+          "title": "Doubt",
+          "durationMs": 191000,
+          "rating": 4,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 117,
+          "albumId": 11,
+          "discNumber": 1,
+          "trackNumber": 9,
+          "title": "Polarize",
+          "durationMs": 226000,
+          "rating": 3,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 118,
+          "albumId": 11,
+          "discNumber": 1,
+          "trackNumber": 10,
+          "title": "We Don't Believe What's on TV",
+          "durationMs": 177000,
+          "rating": 3,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 119,
+          "albumId": 11,
+          "discNumber": 1,
+          "trackNumber": 11,
+          "title": "Message Man",
+          "durationMs": 240000,
+          "rating": 4,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 120,
+          "albumId": 11,
+          "discNumber": 1,
+          "trackNumber": 12,
+          "title": "Hometown",
+          "durationMs": 234000,
+          "rating": 5,
+          "rankOrder": 5,
+          "isInterlude": false
+        },
+        {
+          "id": 121,
+          "albumId": 11,
+          "discNumber": 1,
+          "trackNumber": 13,
+          "title": "Not Today",
+          "durationMs": 238000,
+          "rating": 3,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 122,
+          "albumId": 11,
+          "discNumber": 1,
+          "trackNumber": 14,
+          "title": "Goner",
+          "durationMs": 236000,
+          "rating": 3,
+          "rankOrder": null,
+          "isInterlude": false
+        }
+      ],
+      "battleRanking": null
+    },
+    {
       "id": 12,
       "externalId": "74606742",
       "title": "Trench",
@@ -1033,7 +1500,7 @@
           "title": "Jumpsuit",
           "durationMs": 238000,
           "rating": 4,
-          "rankOrder": 4,
+          "rankOrder": 3,
           "isInterlude": false
         },
         {
@@ -1099,7 +1566,7 @@
           "title": "Neon Gravestones",
           "durationMs": 240000,
           "rating": 4,
-          "rankOrder": 1,
+          "rankOrder": null,
           "isInterlude": false
         },
         {
@@ -1121,7 +1588,7 @@
           "title": "Nico and the Niners",
           "durationMs": 225000,
           "rating": 4,
-          "rankOrder": 0,
+          "rankOrder": null,
           "isInterlude": false
         },
         {
@@ -1143,7 +1610,7 @@
           "title": "Bandito",
           "durationMs": 330000,
           "rating": 4,
-          "rankOrder": 2,
+          "rankOrder": 1,
           "isInterlude": false
         },
         {
@@ -1176,11 +1643,113 @@
           "title": "Leave the City",
           "durationMs": 280000,
           "rating": 4,
-          "rankOrder": 3,
+          "rankOrder": 2,
           "isInterlude": false
         }
       ],
-      "battleRanking": null
+      "battleRanking": {
+        "completedAt": "2026-12-08 04:07:26",
+        "entries": [
+          {
+            "trackId": 130,
+            "elo": 1064,
+            "wins": 4,
+            "losses": 0,
+            "rankPosition": 1
+          },
+          {
+            "trackId": 127,
+            "elo": 1048,
+            "wins": 4,
+            "losses": 1,
+            "rankPosition": 2
+          },
+          {
+            "trackId": 125,
+            "elo": 1032,
+            "wins": 4,
+            "losses": 2,
+            "rankPosition": 3
+          },
+          {
+            "trackId": 126,
+            "elo": 1032,
+            "wins": 4,
+            "losses": 2,
+            "rankPosition": 4
+          },
+          {
+            "trackId": 129,
+            "elo": 1016,
+            "wins": 3,
+            "losses": 2,
+            "rankPosition": 5
+          },
+          {
+            "trackId": 124,
+            "elo": 1015,
+            "wins": 2,
+            "losses": 1,
+            "rankPosition": 6
+          },
+          {
+            "trackId": 131,
+            "elo": 1001,
+            "wins": 2,
+            "losses": 2,
+            "rankPosition": 7
+          },
+          {
+            "trackId": 123,
+            "elo": 1000,
+            "wins": 4,
+            "losses": 4,
+            "rankPosition": 8
+          },
+          {
+            "trackId": 133,
+            "elo": 1000,
+            "wins": 3,
+            "losses": 3,
+            "rankPosition": 9
+          },
+          {
+            "trackId": 128,
+            "elo": 984,
+            "wins": 2,
+            "losses": 3,
+            "rankPosition": 10
+          },
+          {
+            "trackId": 136,
+            "elo": 967,
+            "wins": 1,
+            "losses": 3,
+            "rankPosition": 11
+          },
+          {
+            "trackId": 135,
+            "elo": 953,
+            "wins": 0,
+            "losses": 3,
+            "rankPosition": 12
+          },
+          {
+            "trackId": 134,
+            "elo": 952,
+            "wins": 2,
+            "losses": 5,
+            "rankPosition": 13
+          },
+          {
+            "trackId": 132,
+            "elo": 936,
+            "wins": 0,
+            "losses": 4,
+            "rankPosition": 14
+          }
+        ]
+      }
     },
     {
       "id": 82,
@@ -1639,225 +2208,6 @@
         }
       ],
       "battleRanking": null
-    },
-    {
-      "id": 3,
-      "externalId": "101618",
-      "title": "Is This It",
-      "artist": "The Strokes",
-      "releaseYear": 2001,
-      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/700f0375d5ac8570f16a2c7eb128303f/1000x1000-000000-80-0-0.jpg",
-      "inQueue": false,
-      "createdAt": "2026-12-06 23:32:35",
-      "averageRating": 4.09,
-      "ratedCount": 11,
-      "trackCount": 11,
-      "countedTracks": 11,
-      "tracks": [
-        {
-          "id": 16,
-          "albumId": 3,
-          "discNumber": 1,
-          "trackNumber": 1,
-          "title": "Is This It",
-          "durationMs": 150000,
-          "rating": 4,
-          "rankOrder": 2,
-          "isInterlude": false
-        },
-        {
-          "id": 17,
-          "albumId": 3,
-          "discNumber": 1,
-          "trackNumber": 2,
-          "title": "The Modern Age",
-          "durationMs": 207000,
-          "rating": 3,
-          "rankOrder": 2,
-          "isInterlude": false
-        },
-        {
-          "id": 18,
-          "albumId": 3,
-          "discNumber": 1,
-          "trackNumber": 3,
-          "title": "Soma",
-          "durationMs": 153000,
-          "rating": 5,
-          "rankOrder": 1,
-          "isInterlude": false
-        },
-        {
-          "id": 19,
-          "albumId": 3,
-          "discNumber": 1,
-          "trackNumber": 4,
-          "title": "Barely Legal",
-          "durationMs": 234000,
-          "rating": 4,
-          "rankOrder": 0,
-          "isInterlude": false
-        },
-        {
-          "id": 20,
-          "albumId": 3,
-          "discNumber": 1,
-          "trackNumber": 5,
-          "title": "Someday",
-          "durationMs": 183000,
-          "rating": 5,
-          "rankOrder": 2,
-          "isInterlude": false
-        },
-        {
-          "id": 21,
-          "albumId": 3,
-          "discNumber": 1,
-          "trackNumber": 6,
-          "title": "Alone, Together",
-          "durationMs": 188000,
-          "rating": 3,
-          "rankOrder": 1,
-          "isInterlude": false
-        },
-        {
-          "id": 22,
-          "albumId": 3,
-          "discNumber": 1,
-          "trackNumber": 7,
-          "title": "Last Nite",
-          "durationMs": 192000,
-          "rating": 5,
-          "rankOrder": 3,
-          "isInterlude": false
-        },
-        {
-          "id": 23,
-          "albumId": 3,
-          "discNumber": 1,
-          "trackNumber": 8,
-          "title": "Hard To Explain",
-          "durationMs": 223000,
-          "rating": 5,
-          "rankOrder": 0,
-          "isInterlude": false
-        },
-        {
-          "id": 24,
-          "albumId": 3,
-          "discNumber": 1,
-          "trackNumber": 9,
-          "title": "New York City Cops",
-          "durationMs": 210000,
-          "rating": 4,
-          "rankOrder": 1,
-          "isInterlude": false
-        },
-        {
-          "id": 25,
-          "albumId": 3,
-          "discNumber": 1,
-          "trackNumber": 10,
-          "title": "Trying Your Luck",
-          "durationMs": 202000,
-          "rating": 3,
-          "rankOrder": 0,
-          "isInterlude": false
-        },
-        {
-          "id": 26,
-          "albumId": 3,
-          "discNumber": 1,
-          "trackNumber": 11,
-          "title": "Take It Or Leave It",
-          "durationMs": 194000,
-          "rating": 4,
-          "rankOrder": 3,
-          "isInterlude": false
-        }
-      ],
-      "battleRanking": {
-        "completedAt": "2026-12-07 00:54:11",
-        "entries": [
-          {
-            "trackId": 18,
-            "elo": 1078,
-            "wins": 5,
-            "losses": 0,
-            "rankPosition": 1
-          },
-          {
-            "trackId": 23,
-            "elo": 1063,
-            "wins": 5,
-            "losses": 1,
-            "rankPosition": 2
-          },
-          {
-            "trackId": 20,
-            "elo": 1046,
-            "wins": 5,
-            "losses": 2,
-            "rankPosition": 3
-          },
-          {
-            "trackId": 22,
-            "elo": 1032,
-            "wins": 5,
-            "losses": 3,
-            "rankPosition": 4
-          },
-          {
-            "trackId": 19,
-            "elo": 1000,
-            "wins": 4,
-            "losses": 4,
-            "rankPosition": 5
-          },
-          {
-            "trackId": 16,
-            "elo": 999,
-            "wins": 4,
-            "losses": 4,
-            "rankPosition": 6
-          },
-          {
-            "trackId": 24,
-            "elo": 985,
-            "wins": 4,
-            "losses": 5,
-            "rankPosition": 7
-          },
-          {
-            "trackId": 26,
-            "elo": 970,
-            "wins": 3,
-            "losses": 5,
-            "rankPosition": 8
-          },
-          {
-            "trackId": 25,
-            "elo": 968,
-            "wins": 2,
-            "losses": 4,
-            "rankPosition": 9
-          },
-          {
-            "trackId": 21,
-            "elo": 938,
-            "wins": 1,
-            "losses": 5,
-            "rankPosition": 10
-          },
-          {
-            "trackId": 17,
-            "elo": 921,
-            "wins": 0,
-            "losses": 5,
-            "rankPosition": 11
-          }
-        ]
-      }
     },
     {
       "id": 20,
@@ -2344,166 +2694,6 @@
           "title": "Pushing Me Away",
           "durationMs": 191000,
           "rating": 4,
-          "rankOrder": null,
-          "isInterlude": false
-        }
-      ],
-      "battleRanking": null
-    },
-    {
-      "id": 36,
-      "externalId": "1346746",
-      "title": "Meteora",
-      "artist": "Linkin Park",
-      "releaseYear": 2003,
-      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/882448ab63952aa16e502c82db2df160/1000x1000-000000-80-0-0.jpg",
-      "inQueue": false,
-      "createdAt": "2026-12-07 01:06:58",
-      "averageRating": 4,
-      "ratedCount": 11,
-      "trackCount": 11,
-      "countedTracks": 11,
-      "tracks": [
-        {
-          "id": 451,
-          "albumId": 36,
-          "discNumber": 1,
-          "trackNumber": 1,
-          "title": "Foreword",
-          "durationMs": 13000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": true
-        },
-        {
-          "id": 452,
-          "albumId": 36,
-          "discNumber": 1,
-          "trackNumber": 2,
-          "title": "Don't Stay",
-          "durationMs": 187000,
-          "rating": 4,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 453,
-          "albumId": 36,
-          "discNumber": 1,
-          "trackNumber": 3,
-          "title": "Somewhere I Belong",
-          "durationMs": 213000,
-          "rating": 5,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 454,
-          "albumId": 36,
-          "discNumber": 1,
-          "trackNumber": 4,
-          "title": "Lying from You",
-          "durationMs": 175000,
-          "rating": 4,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 455,
-          "albumId": 36,
-          "discNumber": 1,
-          "trackNumber": 5,
-          "title": "Hit the Floor",
-          "durationMs": 164000,
-          "rating": 3,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 456,
-          "albumId": 36,
-          "discNumber": 1,
-          "trackNumber": 6,
-          "title": "Easier to Run",
-          "durationMs": 204000,
-          "rating": 3,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 457,
-          "albumId": 36,
-          "discNumber": 1,
-          "trackNumber": 7,
-          "title": "Faint",
-          "durationMs": 162000,
-          "rating": 4,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 458,
-          "albumId": 36,
-          "discNumber": 1,
-          "trackNumber": 8,
-          "title": "Figure.09",
-          "durationMs": 197000,
-          "rating": 4,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 459,
-          "albumId": 36,
-          "discNumber": 1,
-          "trackNumber": 9,
-          "title": "Breaking the Habit",
-          "durationMs": 196000,
-          "rating": 5,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 460,
-          "albumId": 36,
-          "discNumber": 1,
-          "trackNumber": 10,
-          "title": "From the Inside",
-          "durationMs": 175000,
-          "rating": 4,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 461,
-          "albumId": 36,
-          "discNumber": 1,
-          "trackNumber": 11,
-          "title": "Nobody's Listening",
-          "durationMs": 178000,
-          "rating": 3,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 462,
-          "albumId": 36,
-          "discNumber": 1,
-          "trackNumber": 12,
-          "title": "Session",
-          "durationMs": 144000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": true
-        },
-        {
-          "id": 463,
-          "albumId": 36,
-          "discNumber": 1,
-          "trackNumber": 13,
-          "title": "Numb",
-          "durationMs": 187000,
-          "rating": 5,
           "rankOrder": null,
           "isInterlude": false
         }
@@ -3394,6 +3584,177 @@
       "battleRanking": null
     },
     {
+      "id": 61,
+      "externalId": "356913",
+      "title": "Riot!",
+      "artist": "Paramore",
+      "releaseYear": 2007,
+      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/1a48b36fe9dd29b2bef2f5058cbe0c25/1000x1000-000000-80-0-0.jpg",
+      "inQueue": false,
+      "createdAt": "2026-12-07 01:15:49",
+      "averageRating": 3.75,
+      "ratedCount": 14,
+      "trackCount": 14,
+      "countedTracks": 12,
+      "tracks": [
+        {
+          "id": 747,
+          "albumId": 61,
+          "discNumber": 1,
+          "trackNumber": 1,
+          "title": "For a Pessimist, I'm Pretty Optimistic",
+          "durationMs": 228000,
+          "rating": 4,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 748,
+          "albumId": 61,
+          "discNumber": 1,
+          "trackNumber": 2,
+          "title": "That's What You Get",
+          "durationMs": 220000,
+          "rating": 5,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 749,
+          "albumId": 61,
+          "discNumber": 1,
+          "trackNumber": 3,
+          "title": "Hallelujah",
+          "durationMs": 203000,
+          "rating": 4,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 750,
+          "albumId": 61,
+          "discNumber": 1,
+          "trackNumber": 4,
+          "title": "Misery Business",
+          "durationMs": 211000,
+          "rating": 5,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 751,
+          "albumId": 61,
+          "discNumber": 1,
+          "trackNumber": 5,
+          "title": "When It Rains",
+          "durationMs": 215000,
+          "rating": 4,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 752,
+          "albumId": 61,
+          "discNumber": 1,
+          "trackNumber": 6,
+          "title": "Let the Flames Begin",
+          "durationMs": 198000,
+          "rating": 3,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 753,
+          "albumId": 61,
+          "discNumber": 1,
+          "trackNumber": 7,
+          "title": "Miracle",
+          "durationMs": 209000,
+          "rating": 3,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 754,
+          "albumId": 61,
+          "discNumber": 1,
+          "trackNumber": 8,
+          "title": "crushcrushcrush",
+          "durationMs": 189000,
+          "rating": 4,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 755,
+          "albumId": 61,
+          "discNumber": 1,
+          "trackNumber": 9,
+          "title": "We Are Broken",
+          "durationMs": 218000,
+          "rating": 4,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 756,
+          "albumId": 61,
+          "discNumber": 1,
+          "trackNumber": 10,
+          "title": "Fences",
+          "durationMs": 198000,
+          "rating": 3,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 757,
+          "albumId": 61,
+          "discNumber": 1,
+          "trackNumber": 11,
+          "title": "Born for This",
+          "durationMs": 238000,
+          "rating": 3,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 758,
+          "albumId": 61,
+          "discNumber": 1,
+          "trackNumber": 12,
+          "title": "Stop This Song (Love Sick Melody)",
+          "durationMs": 203000,
+          "rating": 3,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 759,
+          "albumId": 61,
+          "discNumber": 1,
+          "trackNumber": 13,
+          "title": "Rewind (Demo)",
+          "durationMs": 226000,
+          "rating": 3,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 760,
+          "albumId": 61,
+          "discNumber": 1,
+          "trackNumber": 14,
+          "title": "Emergency (Live)",
+          "durationMs": 263000,
+          "rating": 3,
+          "rankOrder": null,
+          "isInterlude": false
+        }
+      ],
+      "battleRanking": null
+    },
+    {
       "id": 39,
       "externalId": "3666371",
       "title": "LIVING THINGS",
@@ -3537,6 +3898,155 @@
           "durationMs": 224000,
           "rating": 4,
           "rankOrder": null,
+          "isInterlude": false
+        }
+      ],
+      "battleRanking": null
+    },
+    {
+      "id": 63,
+      "externalId": "41232611",
+      "title": "After Laughter",
+      "artist": "Paramore",
+      "releaseYear": 2017,
+      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/b43c1a8f1be9a9ee3654562e5a949426/1000x1000-000000-80-0-0.jpg",
+      "inQueue": false,
+      "createdAt": "2026-12-07 01:15:54",
+      "averageRating": 3.5,
+      "ratedCount": 12,
+      "trackCount": 12,
+      "countedTracks": 12,
+      "tracks": [
+        {
+          "id": 778,
+          "albumId": 63,
+          "discNumber": 1,
+          "trackNumber": 1,
+          "title": "Hard Times",
+          "durationMs": 182000,
+          "rating": 5,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 779,
+          "albumId": 63,
+          "discNumber": 1,
+          "trackNumber": 2,
+          "title": "Rose-Colored Boy",
+          "durationMs": 212000,
+          "rating": 4,
+          "rankOrder": 4,
+          "isInterlude": false
+        },
+        {
+          "id": 780,
+          "albumId": 63,
+          "discNumber": 1,
+          "trackNumber": 3,
+          "title": "Told You So",
+          "durationMs": 188000,
+          "rating": 4,
+          "rankOrder": 2,
+          "isInterlude": false
+        },
+        {
+          "id": 781,
+          "albumId": 63,
+          "discNumber": 1,
+          "trackNumber": 4,
+          "title": "Forgiveness",
+          "durationMs": 219000,
+          "rating": 3,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 782,
+          "albumId": 63,
+          "discNumber": 1,
+          "trackNumber": 5,
+          "title": "Fake Happy",
+          "durationMs": 235000,
+          "rating": 4,
+          "rankOrder": 0,
+          "isInterlude": false
+        },
+        {
+          "id": 783,
+          "albumId": 63,
+          "discNumber": 1,
+          "trackNumber": 6,
+          "title": "26",
+          "durationMs": 221000,
+          "rating": 4,
+          "rankOrder": 1,
+          "isInterlude": false
+        },
+        {
+          "id": 784,
+          "albumId": 63,
+          "discNumber": 1,
+          "trackNumber": 7,
+          "title": "Pool",
+          "durationMs": 232000,
+          "rating": 3,
+          "rankOrder": 2,
+          "isInterlude": false
+        },
+        {
+          "id": 785,
+          "albumId": 63,
+          "discNumber": 1,
+          "trackNumber": 8,
+          "title": "Grudges",
+          "durationMs": 187000,
+          "rating": 3,
+          "rankOrder": 3,
+          "isInterlude": false
+        },
+        {
+          "id": 786,
+          "albumId": 63,
+          "discNumber": 1,
+          "trackNumber": 9,
+          "title": "Caught in the Middle",
+          "durationMs": 214000,
+          "rating": 3,
+          "rankOrder": 1,
+          "isInterlude": false
+        },
+        {
+          "id": 787,
+          "albumId": 63,
+          "discNumber": 1,
+          "trackNumber": 10,
+          "title": "Idle Worship",
+          "durationMs": 198000,
+          "rating": 3,
+          "rankOrder": 0,
+          "isInterlude": false
+        },
+        {
+          "id": 788,
+          "albumId": 63,
+          "discNumber": 1,
+          "trackNumber": 11,
+          "title": "No Friend",
+          "durationMs": 203000,
+          "rating": 2,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 789,
+          "albumId": 63,
+          "discNumber": 1,
+          "trackNumber": 12,
+          "title": "Tell Me How",
+          "durationMs": 260000,
+          "rating": 4,
+          "rankOrder": 3,
           "isInterlude": false
         }
       ],
@@ -3695,6 +4205,155 @@
           "trackNumber": 13,
           "title": "Intentions",
           "durationMs": 135000,
+          "rating": 3,
+          "rankOrder": null,
+          "isInterlude": false
+        }
+      ],
+      "battleRanking": null
+    },
+    {
+      "id": 87,
+      "externalId": "1503218",
+      "title": "Born To Die",
+      "artist": "Lana Del Rey",
+      "releaseYear": 2012,
+      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/4c2c6143c3e83a01ea73517c57d1d138/1000x1000-000000-80-0-0.jpg",
+      "inQueue": false,
+      "createdAt": "2026-12-07 02:41:39",
+      "averageRating": 3.08,
+      "ratedCount": 12,
+      "trackCount": 12,
+      "countedTracks": 12,
+      "tracks": [
+        {
+          "id": 1120,
+          "albumId": 87,
+          "discNumber": 1,
+          "trackNumber": 1,
+          "title": "Born To Die",
+          "durationMs": 286000,
+          "rating": 4,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1121,
+          "albumId": 87,
+          "discNumber": 1,
+          "trackNumber": 2,
+          "title": "Off To The Races",
+          "durationMs": 301000,
+          "rating": 2,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1122,
+          "albumId": 87,
+          "discNumber": 1,
+          "trackNumber": 3,
+          "title": "Blue Jeans (Remastered 2011)",
+          "durationMs": 209000,
+          "rating": 3,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1123,
+          "albumId": 87,
+          "discNumber": 1,
+          "trackNumber": 4,
+          "title": "Video Games",
+          "durationMs": 282000,
+          "rating": 4,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1124,
+          "albumId": 87,
+          "discNumber": 1,
+          "trackNumber": 5,
+          "title": "Diet Mountain Dew",
+          "durationMs": 223000,
+          "rating": 2,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1125,
+          "albumId": 87,
+          "discNumber": 1,
+          "trackNumber": 6,
+          "title": "National Anthem",
+          "durationMs": 229000,
+          "rating": 2,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1126,
+          "albumId": 87,
+          "discNumber": 1,
+          "trackNumber": 7,
+          "title": "Dark Paradise",
+          "durationMs": 244000,
+          "rating": 2,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1127,
+          "albumId": 87,
+          "discNumber": 1,
+          "trackNumber": 8,
+          "title": "Radio",
+          "durationMs": 215000,
+          "rating": 4,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1128,
+          "albumId": 87,
+          "discNumber": 1,
+          "trackNumber": 9,
+          "title": "Carmen",
+          "durationMs": 249000,
+          "rating": 3,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1129,
+          "albumId": 87,
+          "discNumber": 1,
+          "trackNumber": 10,
+          "title": "Million Dollar Man",
+          "durationMs": 230000,
+          "rating": 3,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1130,
+          "albumId": 87,
+          "discNumber": 1,
+          "trackNumber": 11,
+          "title": "Summertime Sadness",
+          "durationMs": 265000,
+          "rating": 5,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1131,
+          "albumId": 87,
+          "discNumber": 1,
+          "trackNumber": 12,
+          "title": "This Is What Makes Us Girls",
+          "durationMs": 240000,
           "rating": 3,
           "rankOrder": null,
           "isInterlude": false
@@ -8332,155 +8991,6 @@
       "battleRanking": null
     },
     {
-      "id": 87,
-      "externalId": "1503218",
-      "title": "Born To Die",
-      "artist": "Lana Del Rey",
-      "releaseYear": 2012,
-      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/4c2c6143c3e83a01ea73517c57d1d138/1000x1000-000000-80-0-0.jpg",
-      "inQueue": true,
-      "createdAt": "2026-12-07 02:41:39",
-      "averageRating": null,
-      "ratedCount": 0,
-      "trackCount": 12,
-      "countedTracks": 0,
-      "tracks": [
-        {
-          "id": 1120,
-          "albumId": 87,
-          "discNumber": 1,
-          "trackNumber": 1,
-          "title": "Born To Die",
-          "durationMs": 286000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 1121,
-          "albumId": 87,
-          "discNumber": 1,
-          "trackNumber": 2,
-          "title": "Off To The Races",
-          "durationMs": 301000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 1122,
-          "albumId": 87,
-          "discNumber": 1,
-          "trackNumber": 3,
-          "title": "Blue Jeans (Remastered 2011)",
-          "durationMs": 209000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 1123,
-          "albumId": 87,
-          "discNumber": 1,
-          "trackNumber": 4,
-          "title": "Video Games",
-          "durationMs": 282000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 1124,
-          "albumId": 87,
-          "discNumber": 1,
-          "trackNumber": 5,
-          "title": "Diet Mountain Dew",
-          "durationMs": 223000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 1125,
-          "albumId": 87,
-          "discNumber": 1,
-          "trackNumber": 6,
-          "title": "National Anthem",
-          "durationMs": 229000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 1126,
-          "albumId": 87,
-          "discNumber": 1,
-          "trackNumber": 7,
-          "title": "Dark Paradise",
-          "durationMs": 244000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 1127,
-          "albumId": 87,
-          "discNumber": 1,
-          "trackNumber": 8,
-          "title": "Radio",
-          "durationMs": 215000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 1128,
-          "albumId": 87,
-          "discNumber": 1,
-          "trackNumber": 9,
-          "title": "Carmen",
-          "durationMs": 249000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 1129,
-          "albumId": 87,
-          "discNumber": 1,
-          "trackNumber": 10,
-          "title": "Million Dollar Man",
-          "durationMs": 230000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 1130,
-          "albumId": 87,
-          "discNumber": 1,
-          "trackNumber": 11,
-          "title": "Summertime Sadness",
-          "durationMs": 265000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 1131,
-          "albumId": 87,
-          "discNumber": 1,
-          "trackNumber": 12,
-          "title": "This Is What Makes Us Girls",
-          "durationMs": 240000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        }
-      ],
-      "battleRanking": null
-    },
-    {
       "id": 38,
       "externalId": "652765",
       "title": "A Thousand Suns",
@@ -9513,155 +10023,6 @@
       "battleRanking": null
     },
     {
-      "id": 63,
-      "externalId": "41232611",
-      "title": "After Laughter",
-      "artist": "Paramore",
-      "releaseYear": 2017,
-      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/b43c1a8f1be9a9ee3654562e5a949426/1000x1000-000000-80-0-0.jpg",
-      "inQueue": false,
-      "createdAt": "2026-12-07 01:15:54",
-      "averageRating": null,
-      "ratedCount": 0,
-      "trackCount": 12,
-      "countedTracks": 0,
-      "tracks": [
-        {
-          "id": 778,
-          "albumId": 63,
-          "discNumber": 1,
-          "trackNumber": 1,
-          "title": "Hard Times",
-          "durationMs": 182000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 779,
-          "albumId": 63,
-          "discNumber": 1,
-          "trackNumber": 2,
-          "title": "Rose-Colored Boy",
-          "durationMs": 212000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 780,
-          "albumId": 63,
-          "discNumber": 1,
-          "trackNumber": 3,
-          "title": "Told You So",
-          "durationMs": 188000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 781,
-          "albumId": 63,
-          "discNumber": 1,
-          "trackNumber": 4,
-          "title": "Forgiveness",
-          "durationMs": 219000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 782,
-          "albumId": 63,
-          "discNumber": 1,
-          "trackNumber": 5,
-          "title": "Fake Happy",
-          "durationMs": 235000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 783,
-          "albumId": 63,
-          "discNumber": 1,
-          "trackNumber": 6,
-          "title": "26",
-          "durationMs": 221000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 784,
-          "albumId": 63,
-          "discNumber": 1,
-          "trackNumber": 7,
-          "title": "Pool",
-          "durationMs": 232000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 785,
-          "albumId": 63,
-          "discNumber": 1,
-          "trackNumber": 8,
-          "title": "Grudges",
-          "durationMs": 187000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 786,
-          "albumId": 63,
-          "discNumber": 1,
-          "trackNumber": 9,
-          "title": "Caught in the Middle",
-          "durationMs": 214000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 787,
-          "albumId": 63,
-          "discNumber": 1,
-          "trackNumber": 10,
-          "title": "Idle Worship",
-          "durationMs": 198000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 788,
-          "albumId": 63,
-          "discNumber": 1,
-          "trackNumber": 11,
-          "title": "No Friend",
-          "durationMs": 203000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 789,
-          "albumId": 63,
-          "discNumber": 1,
-          "trackNumber": 12,
-          "title": "Tell Me How",
-          "durationMs": 260000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        }
-      ],
-      "battleRanking": null
-    },
-    {
       "id": 64,
       "externalId": "93746",
       "title": "All We Know Is Falling",
@@ -10123,177 +10484,6 @@
           "trackNumber": 17,
           "title": "Future",
           "durationMs": 470000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        }
-      ],
-      "battleRanking": null
-    },
-    {
-      "id": 61,
-      "externalId": "356913",
-      "title": "Riot!",
-      "artist": "Paramore",
-      "releaseYear": 2007,
-      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/1a48b36fe9dd29b2bef2f5058cbe0c25/1000x1000-000000-80-0-0.jpg",
-      "inQueue": true,
-      "createdAt": "2026-12-07 01:15:49",
-      "averageRating": null,
-      "ratedCount": 0,
-      "trackCount": 14,
-      "countedTracks": 0,
-      "tracks": [
-        {
-          "id": 747,
-          "albumId": 61,
-          "discNumber": 1,
-          "trackNumber": 1,
-          "title": "For a Pessimist, I'm Pretty Optimistic",
-          "durationMs": 228000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 748,
-          "albumId": 61,
-          "discNumber": 1,
-          "trackNumber": 2,
-          "title": "That's What You Get",
-          "durationMs": 220000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 749,
-          "albumId": 61,
-          "discNumber": 1,
-          "trackNumber": 3,
-          "title": "Hallelujah",
-          "durationMs": 203000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 750,
-          "albumId": 61,
-          "discNumber": 1,
-          "trackNumber": 4,
-          "title": "Misery Business",
-          "durationMs": 211000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 751,
-          "albumId": 61,
-          "discNumber": 1,
-          "trackNumber": 5,
-          "title": "When It Rains",
-          "durationMs": 215000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 752,
-          "albumId": 61,
-          "discNumber": 1,
-          "trackNumber": 6,
-          "title": "Let the Flames Begin",
-          "durationMs": 198000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 753,
-          "albumId": 61,
-          "discNumber": 1,
-          "trackNumber": 7,
-          "title": "Miracle",
-          "durationMs": 209000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 754,
-          "albumId": 61,
-          "discNumber": 1,
-          "trackNumber": 8,
-          "title": "crushcrushcrush",
-          "durationMs": 189000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 755,
-          "albumId": 61,
-          "discNumber": 1,
-          "trackNumber": 9,
-          "title": "We Are Broken",
-          "durationMs": 218000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 756,
-          "albumId": 61,
-          "discNumber": 1,
-          "trackNumber": 10,
-          "title": "Fences",
-          "durationMs": 198000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 757,
-          "albumId": 61,
-          "discNumber": 1,
-          "trackNumber": 11,
-          "title": "Born for This",
-          "durationMs": 238000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 758,
-          "albumId": 61,
-          "discNumber": 1,
-          "trackNumber": 12,
-          "title": "Stop This Song (Love Sick Melody)",
-          "durationMs": 203000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 759,
-          "albumId": 61,
-          "discNumber": 1,
-          "trackNumber": 13,
-          "title": "Rewind (Demo)",
-          "durationMs": 226000,
-          "rating": null,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 760,
-          "albumId": 61,
-          "discNumber": 1,
-          "trackNumber": 14,
-          "title": "Emergency (Live)",
-          "durationMs": 263000,
           "rating": null,
           "rankOrder": null,
           "isInterlude": false
