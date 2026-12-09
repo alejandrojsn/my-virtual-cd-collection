@@ -24,6 +24,8 @@ const confirmingDelete = ref(false)
 const deleting = ref(false)
 const togglingQueue = ref(false)
 const ratingError = ref('')
+const hoveredTrackId = ref(null)
+const hoveredValue = ref(null)
 
 // Drag-and-drop state (active only in 'rating' sort mode within the same rating tier)
 const draggingTrackId = ref(null)
@@ -92,6 +94,39 @@ const showSortToggle = computed(() => {
 
 function ratingLabel(value) {
   return RATING_CRITERIA.find((c) => c.value === value)?.label || ''
+}
+
+function ratingTooltip(value, isCurrent = false) {
+  if (isCurrent) return `${value} ★ — Click to clear rating`
+  const label = ratingLabel(value)
+  return label ? `${value} ★ · ${label}` : `${value} ★`
+}
+
+function setStarHover(trackId, value) {
+  hoveredTrackId.value = trackId
+  hoveredValue.value = value
+}
+
+function clearStarHover(trackId) {
+  if (hoveredTrackId.value === trackId) {
+    hoveredTrackId.value = null
+    hoveredValue.value = null
+  }
+}
+
+function displayedRating(track) {
+  if (hoveredTrackId.value === track.id && hoveredValue.value !== null) {
+    return hoveredValue.value
+  }
+  return track.rating
+}
+
+function starFillState(track, starIndex) {
+  const val = displayedRating(track)
+  if (val === null || val === undefined) return 'empty'
+  if (val >= starIndex) return 'full'
+  if (val >= starIndex - 0.5) return 'half'
+  return 'empty'
 }
 
 const sortedTracks = computed(() => {
@@ -540,36 +575,57 @@ onMounted(loadAlbum)
 
               <div
                 v-if="!track.isInterlude"
-                class="rating-controls"
+                class="rating-controls star-rating"
                 role="group"
                 :aria-label="`Rate ${track.title}`"
+                @mouseleave="clearStarHover(track.id)"
               >
-                <button
-                  v-for="item in RATING_CRITERIA"
-                  :key="item.value"
-                  class="rate-btn"
-                  :class="{
-                    selected: track.rating === item.value,
-                    filled: track.rating !== null && item.value <= track.rating,
-                  }"
-                  :title="
-                    track.rating === item.value
-                      ? 'Click to clear rating'
-                      : `${item.value}: ${item.label}`
-                  "
-                  @click="handleRate(track, item.value)"
+                <span
+                  v-for="star in 5"
+                  :key="star"
+                  class="star-slot"
+                  :class="starFillState(track, star)"
                 >
-                  {{ item.value }}
-                </button>
+                  <svg class="star-svg star-bg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 2.4l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.27l-5.84 3.09 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"
+                    />
+                  </svg>
+                  <svg class="star-svg star-fill" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 2.4l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.27l-5.84 3.09 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"
+                    />
+                  </svg>
+                  <button
+                    type="button"
+                    class="star-hit star-hit-left"
+                    :aria-label="`Rate ${track.title} ${star - 0.5} out of 5`"
+                    :title="ratingTooltip(star - 0.5, track.rating === star - 0.5)"
+                    @mouseenter="setStarHover(track.id, star - 0.5)"
+                    @focus="setStarHover(track.id, star - 0.5)"
+                    @blur="clearStarHover(track.id)"
+                    @click="handleRate(track, star - 0.5)"
+                  />
+                  <button
+                    type="button"
+                    class="star-hit star-hit-right"
+                    :aria-label="`Rate ${track.title} ${star} out of 5`"
+                    :title="ratingTooltip(star, track.rating === star)"
+                    @mouseenter="setStarHover(track.id, star)"
+                    @focus="setStarHover(track.id, star)"
+                    @blur="clearStarHover(track.id)"
+                    @click="handleRate(track, star)"
+                  />
+                </span>
               </div>
             </div>
             <span v-else-if="track.isInterlude" class="static-interlude-badge">Interlude</span>
             <span
               v-else-if="track.rating !== null"
               class="static-rating-badge"
-              :title="`${track.rating}: ${ratingLabel(track.rating)}`"
+              :title="ratingTooltip(track.rating)"
             >
-              ★ {{ track.rating }}
+              {{ track.rating }} <span class="static-rating-star" aria-hidden="true">★</span>
             </span>
           </li>
         </ol>
@@ -1070,30 +1126,82 @@ onMounted(loadAlbum)
 .rating-controls {
   display: flex;
   align-items: center;
-  gap: 0.34rem;
+  gap: 0.16rem;
   flex-shrink: 0;
 }
 
-.rate-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  border: 1px solid var(--border-strong);
-  background: #fffcf7;
-  color: var(--text-muted);
-  font-size: 0.84rem;
-  font-weight: 600;
-  transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+.star-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  transition: transform 0.12s ease;
 }
 
-.rate-btn:hover:not(:disabled) {
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: translateY(-1px);
+.star-slot:hover {
+  transform: scale(1.12);
 }
 
-.rate-btn.readonly {
-  cursor: default;
+.star-slot:has(.star-hit:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.star-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.star-bg {
+  fill: #dfd0ba;
+  stroke: none;
+}
+
+.star-fill {
+  fill: var(--accent-gold);
+  stroke: none;
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+
+.star-slot.full .star-fill {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+.star-slot.half .star-fill {
+  opacity: 1;
+  clip-path: inset(0 50% 0 0);
+}
+
+.star-hit {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.star-hit:focus {
+  outline: none;
+}
+
+.star-hit-left {
+  left: 0;
+}
+
+.star-hit-right {
+  right: 0;
 }
 
 .static-rating-badge {
@@ -1111,17 +1219,10 @@ onMounted(loadAlbum)
   box-shadow: 0 2px 6px rgba(184, 102, 28, 0.24);
 }
 
-.rate-btn.filled {
-  background: var(--accent-soft);
-  border-color: rgba(184, 102, 28, 0.4);
-  color: var(--accent);
-}
-
-.rate-btn.selected {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fffaf3;
-  box-shadow: 0 2px 8px rgba(184, 102, 28, 0.32);
+.static-rating-star {
+  color: #ffe2a8;
+  font-size: 0.86rem;
+  line-height: 1;
 }
 
 .status-msg,

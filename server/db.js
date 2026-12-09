@@ -32,7 +32,7 @@ export function createDatabase(dbPath = DEFAULT_DB_PATH) {
       track_number INTEGER NOT NULL,
       title TEXT NOT NULL,
       duration_ms INTEGER,
-      rating INTEGER CHECK (rating IS NULL OR (rating >= 1 AND rating <= 5)),
+      rating REAL CHECK (rating IS NULL OR (rating >= 0.5 AND rating <= 5 AND rating * 2 = CAST(rating * 2 AS INTEGER))),
       rank_order INTEGER,
       is_interlude INTEGER NOT NULL DEFAULT 0,
       FOREIGN KEY (album_id) REFERENCES albums(id) ON DELETE CASCADE
@@ -74,6 +74,40 @@ export function createDatabase(dbPath = DEFAULT_DB_PATH) {
   }
   if (!trackColumns.some((col) => col.name === 'is_interlude')) {
     db.exec('ALTER TABLE tracks ADD COLUMN is_interlude INTEGER NOT NULL DEFAULT 0')
+  }
+
+  // Migrate legacy tracks table (rating INTEGER 1..5) to support 0.5 increments (rating REAL 0.5..5)
+  const tracksTable = db
+    .prepare("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'tracks'")
+    .get()
+  if (tracksTable?.sql && !tracksTable.sql.includes('rating REAL')) {
+    db.pragma('foreign_keys = OFF')
+    const migrateTracks = db.transaction(() => {
+      db.exec(`
+        CREATE TABLE tracks_new (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          album_id INTEGER NOT NULL,
+          disc_number INTEGER NOT NULL DEFAULT 1,
+          track_number INTEGER NOT NULL,
+          title TEXT NOT NULL,
+          duration_ms INTEGER,
+          rating REAL CHECK (rating IS NULL OR (rating >= 0.5 AND rating <= 5 AND rating * 2 = CAST(rating * 2 AS INTEGER))),
+          rank_order INTEGER,
+          is_interlude INTEGER NOT NULL DEFAULT 0,
+          FOREIGN KEY (album_id) REFERENCES albums(id) ON DELETE CASCADE
+        );
+
+        INSERT INTO tracks_new (id, album_id, disc_number, track_number, title, duration_ms, rating, rank_order, is_interlude)
+        SELECT id, album_id, disc_number, track_number, title, duration_ms, rating, rank_order, is_interlude
+        FROM tracks;
+
+        DROP TABLE tracks;
+        ALTER TABLE tracks_new RENAME TO tracks;
+        CREATE INDEX IF NOT EXISTS idx_tracks_album_id ON tracks(album_id);
+      `)
+    })
+    migrateTracks()
+    db.pragma('foreign_keys = ON')
   }
 
   return db

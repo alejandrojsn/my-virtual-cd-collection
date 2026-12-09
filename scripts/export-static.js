@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createDatabase } from '../server/db.js'
 import { compareAlbumsForShelf, computeAlbumRatingStats } from '../server/services/ratings.js'
+import { generateOgImage } from './generate-og-image.js'
 
 const ROOT_DIR = process.cwd()
 const OUT_DIR = path.resolve(ROOT_DIR, 'static-site')
@@ -100,4 +101,26 @@ const snapshot = {
 fs.writeFileSync(path.join(OUT_DIR, 'collection-data.json'), JSON.stringify(snapshot, null, 2))
 fs.writeFileSync(path.join(OUT_DIR, '.nojekyll'), '')
 
-console.log(`\nStatic site exported to ${OUT_DIR} (${albums.length} albums).`)
+console.log('Generating dynamic OG share image from top 4 albums...')
+const og = await generateOgImage({
+  albums,
+  outputPaths: [path.join(ROOT_DIR, 'public', 'og-image.jpg'), path.join(OUT_DIR, 'og-image.jpg')],
+})
+
+const staticIndexPath = path.join(OUT_DIR, 'index.html')
+let staticHtml = fs.readFileSync(staticIndexPath, 'utf8')
+staticHtml = staticHtml
+  .replace(/og-image\.jpg(?:\?v=[^"']*)?/g, `og-image.jpg?v=${og.hash}`)
+  .replace(
+    /(<meta\s+property="og:image:width"\s+content=")[^"]*(")/,
+    `$1${og.width}$2`
+  )
+  .replace(
+    /(<meta\s+property="og:image:height"\s+content=")[^"]*(")/,
+    `$1${og.height}$2`
+  )
+fs.writeFileSync(staticIndexPath, staticHtml, 'utf8')
+
+console.log(
+  `\nStatic site exported to ${OUT_DIR} (${albums.length} albums, og-image.jpg ${og.width}x${og.height} v=${og.hash}).`
+)

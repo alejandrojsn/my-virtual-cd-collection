@@ -311,4 +311,46 @@ describe('CD Shelf API', () => {
     // (11*5 + 1*2) / 12 = 57 / 12 = 4.75
     expect(interludeRes.body.albumSummary.averageRating).toBe(4.75)
   })
+
+  it('supports 0.5 rating increments from 0.5 to 5 and rejects invalid increments', async () => {
+    const createRes = await request(app)
+      .post('/api/albums')
+      .send({ collectionId: '1498121188' })
+      .expect(201)
+
+    const [t1, t2, t3] = createRes.body.album.tracks
+
+    const r1 = await request(app)
+      .patch(`/api/tracks/${t1.id}/rating`)
+      .send({ rating: 4.5 })
+      .expect(200)
+    expect(r1.body.track.rating).toBe(4.5)
+    expect(r1.body.albumSummary.averageRating).toBe(4.5)
+
+    const r2 = await request(app)
+      .patch(`/api/tracks/${t2.id}/rating`)
+      .send({ rating: 0.5 })
+      .expect(200)
+    expect(r2.body.track.rating).toBe(0.5)
+    // (4.5 + 0.5) / 2 = 2.5
+    expect(r2.body.albumSummary.averageRating).toBe(2.5)
+
+    // Reordering tracks sharing a 0.5-increment rating works
+    await request(app).patch(`/api/tracks/${t3.id}/rating`).send({ rating: 4.5 }).expect(200)
+    const reorderRes = await request(app)
+      .patch(`/api/albums/${createRes.body.album.id}/track-order`)
+      .send({ trackIds: [t3.id, t1.id] })
+      .expect(200)
+    const byId = new Map(reorderRes.body.album.tracks.map((t) => [t.id, t]))
+    expect(byId.get(t3.id).rankOrder).toBe(0)
+    expect(byId.get(t1.id).rankOrder).toBe(1)
+
+    // Invalid values rejected
+    for (const bad of [0, -0.5, 4.3, 5.5, '4.5']) {
+      await request(app)
+        .patch(`/api/tracks/${t1.id}/rating`)
+        .send({ rating: bad })
+        .expect(400)
+    }
+  })
 })

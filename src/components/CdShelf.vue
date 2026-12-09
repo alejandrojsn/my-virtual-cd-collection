@@ -12,7 +12,17 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  maxRows: {
+    type: Number,
+    default: null,
+  },
+  hasMore: {
+    type: Boolean,
+    default: false,
+  },
 })
+
+const emit = defineEmits(['show-more'])
 
 const containerRef = ref(null)
 const itemsPerRow = ref(4)
@@ -58,6 +68,14 @@ const shelfRows = computed(() => {
   return rows
 })
 
+const visibleRows = computed(() =>
+  props.maxRows ? shelfRows.value.slice(0, props.maxRows) : shelfRows.value
+)
+
+const showMoreFooter = computed(
+  () => props.hasMore || (props.maxRows !== null && shelfRows.value.length > props.maxRows)
+)
+
 function formatScore(avg) {
   if (avg === null || avg === undefined) return null
   return avg.toFixed(2)
@@ -65,8 +83,13 @@ function formatScore(avg) {
 </script>
 
 <template>
-  <div ref="containerRef" class="bookcase">
-    <div v-for="row in shelfRows" :key="row.startIndex" class="shelf-bay">
+  <div ref="containerRef" class="bookcase" :class="{ 'has-footer': showMoreFooter || Boolean($slots.footer) }">
+    <div
+      v-for="(row, rowIdx) in visibleRows"
+      :key="row.startIndex"
+      class="shelf-bay"
+      :class="{ 'last-bay': rowIdx === visibleRows.length - 1 }"
+    >
       <!-- Recessed sunlit oak back panel with CDs standing on the shelf -->
       <div class="bay-interior">
         <div
@@ -114,12 +137,31 @@ function formatScore(avg) {
         </RouterLink>
       </div>
     </div>
+
+    <slot name="footer" />
+
+    <div v-if="showMoreFooter" class="shelf-show-more-wrap">
+      <button type="button" class="shelf-show-more-btn" @click="emit('show-more')">
+        <span>Show more</span>
+        <svg class="show-more-chevron" viewBox="0 0 16 16" aria-hidden="true">
+          <path
+            d="M3.5 5.75L8 10.25L12.5 5.75"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
   </div>
 </template>
 
 <style scoped>
 /* Modern warm-oak cabinet inspired by Apple's classic wooden bookshelf */
 .bookcase {
+  position: relative;
   border-radius: 14px;
   overflow: hidden;
   border: 10px solid var(--oak-frame);
@@ -208,8 +250,62 @@ function formatScore(avg) {
   border-bottom: 1px solid rgba(74, 44, 18, 0.22);
 }
 
-.shelf-bay:last-child .shelf-labels {
+.shelf-bay.last-bay .shelf-labels {
   border-bottom: none;
+}
+
+.shelf-show-more-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 96px;
+  padding: 0 1rem 0.65rem;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(42, 24, 10, 0) 0%,
+    rgba(42, 24, 10, 0.08) 25%,
+    rgba(42, 24, 10, 0.28) 54%,
+    rgba(42, 24, 10, 0.56) 80%,
+    rgba(42, 24, 10, 0.78) 100%
+  );
+}
+
+.shelf-show-more-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 1.1rem;
+  border: none;
+  background: transparent;
+  color: rgba(255, 246, 232, 0.86);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 6px rgba(32, 18, 6, 0.55);
+  transition: color 0.16s ease, transform 0.16s ease;
+}
+
+.show-more-chevron {
+  width: 15px;
+  height: 15px;
+  opacity: 0.85;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.shelf-show-more-btn:hover {
+  color: #fffaf3;
+}
+
+.shelf-show-more-btn:hover .show-more-chevron {
+  opacity: 1;
+  transform: translateY(2px);
 }
 
 .shelf-label {

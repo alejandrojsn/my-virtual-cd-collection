@@ -16,6 +16,9 @@ const addModalDefaultQueue = ref(false)
 const recentlyAdded = ref(null)
 const dailyChoice = ref(null)
 const rerollingChoice = ref(false)
+const showAllRanked = ref(false)
+const showAllUnranked = ref(false)
+const showAllQueued = ref(false)
 
 function getLocalDateKey() {
   const now = new Date()
@@ -35,6 +38,25 @@ const rankedAlbums = computed(() =>
   albums.value
     .filter((a) => a.averageRating !== null && a.averageRating !== undefined)
     .sort((a, b) => b.averageRating - a.averageRating || compareByArtistThenTitle(a, b))
+)
+
+const topRankedAlbums = computed(() =>
+  rankedAlbums.value.filter((a) => a.averageRating >= 4)
+)
+
+const lowerRankedAlbums = computed(() =>
+  rankedAlbums.value.filter((a) => a.averageRating < 4)
+)
+
+const hasHiddenRankedAlbums = computed(
+  () =>
+    !showAllRanked.value &&
+    topRankedAlbums.value.length > 0 &&
+    lowerRankedAlbums.value.length > 0
+)
+
+const displayedRankedAlbums = computed(() =>
+  hasHiddenRankedAlbums.value ? topRankedAlbums.value : rankedAlbums.value
 )
 
 const unrankedAlbums = computed(() =>
@@ -176,18 +198,48 @@ onMounted(loadAlbums)
       <section v-if="rankedAlbums.length > 0" class="shelf-section">
         <div class="section-header">
           <h2>Ranked Collection</h2>
-          <span class="section-meta">Highest rated first</span>
+          <div class="section-header-right">
+            <span class="section-meta">Highest rated first</span>
+            <button
+              v-if="showAllRanked && topRankedAlbums.length > 0 && lowerRankedAlbums.length > 0"
+              type="button"
+              class="show-less-btn"
+              @click="showAllRanked = false"
+            >
+              Show 4.00+ only
+            </button>
+          </div>
         </div>
-        <CdShelf :albums="rankedAlbums" :show-ranks="true" />
+        <CdShelf
+          :albums="displayedRankedAlbums"
+          :show-ranks="true"
+          :has-more="hasHiddenRankedAlbums"
+          @show-more="showAllRanked = true"
+        />
       </section>
 
       <!-- Unranked Shelf -->
       <section v-if="unrankedAlbums.length > 0" class="shelf-section">
         <div class="section-header">
           <h2>Unranked</h2>
-          <span class="section-meta">Click an album to rate its songs</span>
+          <div class="section-header-right">
+            <span class="section-meta">Click an album to rate its songs</span>
+            <button
+              v-if="showAllUnranked"
+              type="button"
+              class="show-less-btn"
+              @click="showAllUnranked = false"
+            >
+              Show less
+            </button>
+          </div>
         </div>
-        <CdShelf :albums="unrankedAlbums" :show-ranks="false" />
+        <CdShelf
+          :albums="unrankedAlbums"
+          :show-ranks="false"
+          :max-rows="showAllUnranked ? null : 1"
+          @show-more="showAllUnranked = true"
+        />
       </section>
 
       <!-- Listening Queue / Wishlist Shelf -->
@@ -197,12 +249,28 @@ onMounted(loadAlbums)
             <h2>In Queue</h2>
             <span class="section-meta">Albums you haven't listened to yet</span>
           </div>
-          <button v-if="!IS_STATIC_SITE" class="btn-ghost" @click="openAddModal(true)">
-            + Add to Queue
-          </button>
+          <div class="section-header-right">
+            <button
+              v-if="showAllQueued"
+              type="button"
+              class="show-less-btn"
+              @click="showAllQueued = false"
+            >
+              Show less
+            </button>
+            <button v-if="!IS_STATIC_SITE" class="btn-ghost" @click="openAddModal(true)">
+              + Add to Queue
+            </button>
+          </div>
         </div>
 
-        <CdShelf v-if="queuedAlbums.length > 0" :albums="queuedAlbums" :show-ranks="false" />
+        <CdShelf
+          v-if="queuedAlbums.length > 0"
+          :albums="queuedAlbums"
+          :show-ranks="false"
+          :max-rows="showAllQueued ? null : 1"
+          @show-more="showAllQueued = true"
+        />
         <div v-else class="queue-empty">
           No albums in your queue yet. Use <strong>+ Add to Queue</strong> to save albums you want to listen to later.
         </div>
@@ -350,6 +418,26 @@ onMounted(loadAlbums)
 .section-meta {
   font-size: 0.85rem;
   color: var(--text-secondary);
+}
+
+.section-header-right {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+}
+
+.show-less-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.show-less-btn:hover {
+  text-decoration: underline;
 }
 
 .queue-empty {

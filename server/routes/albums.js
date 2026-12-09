@@ -276,9 +276,15 @@ export function createAlbumsRouter({ db, itunes }) {
     const { rating } = req.body || {}
     if (
       rating !== null &&
-      (typeof rating !== 'number' || !Number.isInteger(rating) || rating < 1 || rating > 5)
+      (typeof rating !== 'number' ||
+        !Number.isFinite(rating) ||
+        rating < 0.5 ||
+        rating > 5 ||
+        !Number.isInteger(rating * 2))
     ) {
-      return res.status(400).json({ error: 'Rating must be an integer from 1 to 5, or null.' })
+      return res
+        .status(400)
+        .json({ error: 'Rating must be between 0.5 and 5 in 0.5 increments, or null.' })
     }
 
     const existingTrack = db
