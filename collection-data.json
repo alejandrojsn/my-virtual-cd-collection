@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T04:31:24.088Z",
+  "generatedAt": "2026-12-09T05:19:44.145Z",
   "albums": [
     {
       "id": 1,
@@ -112,177 +112,6 @@
           "durationMs": 351000,
           "rating": 5,
           "rankOrder": 1,
-          "isInterlude": false
-        }
-      ],
-      "battleRanking": null
-    },
-    {
-      "id": 17,
-      "externalId": "206045612",
-      "title": "El Madrileño",
-      "artist": "C. Tangana",
-      "releaseYear": 2021,
-      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/d1833fd04e46b042583fb0b67ca66013/1000x1000-000000-80-0-0.jpg",
-      "inQueue": false,
-      "createdAt": "2026-12-07 01:03:15",
-      "averageRating": 4.42,
-      "ratedCount": 14,
-      "trackCount": 14,
-      "countedTracks": 12,
-      "tracks": [
-        {
-          "id": 187,
-          "albumId": 17,
-          "discNumber": 1,
-          "trackNumber": 1,
-          "title": "Demasiadas Mujeres",
-          "durationMs": 153000,
-          "rating": 5,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 188,
-          "albumId": 17,
-          "discNumber": 1,
-          "trackNumber": 2,
-          "title": "Tú Me Dejaste De Querer",
-          "durationMs": 198000,
-          "rating": 5,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 189,
-          "albumId": 17,
-          "discNumber": 1,
-          "trackNumber": 3,
-          "title": "Comerte Entera",
-          "durationMs": 174000,
-          "rating": 5,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 190,
-          "albumId": 17,
-          "discNumber": 1,
-          "trackNumber": 4,
-          "title": "Nunca Estoy",
-          "durationMs": 162000,
-          "rating": 5,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 191,
-          "albumId": 17,
-          "discNumber": 1,
-          "trackNumber": 5,
-          "title": "Párteme La Cara",
-          "durationMs": 167000,
-          "rating": 5,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 192,
-          "albumId": 17,
-          "discNumber": 1,
-          "trackNumber": 6,
-          "title": "Ingobernable",
-          "durationMs": 186000,
-          "rating": 5,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 193,
-          "albumId": 17,
-          "discNumber": 1,
-          "trackNumber": 7,
-          "title": "Nominao",
-          "durationMs": 175000,
-          "rating": 4,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 194,
-          "albumId": 17,
-          "discNumber": 1,
-          "trackNumber": 8,
-          "title": "Un Veneno G-Mix",
-          "durationMs": 194000,
-          "rating": 4,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 195,
-          "albumId": 17,
-          "discNumber": 1,
-          "trackNumber": 9,
-          "title": "Te Olvidaste",
-          "durationMs": 186000,
-          "rating": 4,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 196,
-          "albumId": 17,
-          "discNumber": 1,
-          "trackNumber": 10,
-          "title": "Muriendo De Envidia",
-          "durationMs": 182000,
-          "rating": 3,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 197,
-          "albumId": 17,
-          "discNumber": 1,
-          "trackNumber": 11,
-          "title": "CAMBIA!",
-          "durationMs": 187000,
-          "rating": 4,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 198,
-          "albumId": 17,
-          "discNumber": 1,
-          "trackNumber": 12,
-          "title": "Cuándo Olvidaré",
-          "durationMs": 188000,
-          "rating": 4,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 199,
-          "albumId": 17,
-          "discNumber": 1,
-          "trackNumber": 13,
-          "title": "Los Tontos",
-          "durationMs": 194000,
-          "rating": 3,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 200,
-          "albumId": 17,
-          "discNumber": 1,
-          "trackNumber": 14,
-          "title": "Hong Kong",
-          "durationMs": 203000,
-          "rating": 3,
-          "rankOrder": null,
           "isInterlude": false
         }
       ],
@@ -1750,6 +1579,177 @@
           }
         ]
       }
+    },
+    {
+      "id": 17,
+      "externalId": "206045612",
+      "title": "El Madrileño",
+      "artist": "C. Tangana",
+      "releaseYear": 2021,
+      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/d1833fd04e46b042583fb0b67ca66013/1000x1000-000000-80-0-0.jpg",
+      "inQueue": false,
+      "createdAt": "2026-12-07 01:03:15",
+      "averageRating": 4.21,
+      "ratedCount": 14,
+      "trackCount": 14,
+      "countedTracks": 12,
+      "tracks": [
+        {
+          "id": 187,
+          "albumId": 17,
+          "discNumber": 1,
+          "trackNumber": 1,
+          "title": "Demasiadas Mujeres",
+          "durationMs": 153000,
+          "rating": 5,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 188,
+          "albumId": 17,
+          "discNumber": 1,
+          "trackNumber": 2,
+          "title": "Tú Me Dejaste De Querer",
+          "durationMs": 198000,
+          "rating": 5,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 189,
+          "albumId": 17,
+          "discNumber": 1,
+          "trackNumber": 3,
+          "title": "Comerte Entera",
+          "durationMs": 174000,
+          "rating": 4,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 190,
+          "albumId": 17,
+          "discNumber": 1,
+          "trackNumber": 4,
+          "title": "Nunca Estoy",
+          "durationMs": 162000,
+          "rating": 4.5,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 191,
+          "albumId": 17,
+          "discNumber": 1,
+          "trackNumber": 5,
+          "title": "Párteme La Cara",
+          "durationMs": 167000,
+          "rating": 4.5,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 192,
+          "albumId": 17,
+          "discNumber": 1,
+          "trackNumber": 6,
+          "title": "Ingobernable",
+          "durationMs": 186000,
+          "rating": 5,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 193,
+          "albumId": 17,
+          "discNumber": 1,
+          "trackNumber": 7,
+          "title": "Nominao",
+          "durationMs": 175000,
+          "rating": 4,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 194,
+          "albumId": 17,
+          "discNumber": 1,
+          "trackNumber": 8,
+          "title": "Un Veneno G-Mix",
+          "durationMs": 194000,
+          "rating": 4,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 195,
+          "albumId": 17,
+          "discNumber": 1,
+          "trackNumber": 9,
+          "title": "Te Olvidaste",
+          "durationMs": 186000,
+          "rating": 3.5,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 196,
+          "albumId": 17,
+          "discNumber": 1,
+          "trackNumber": 10,
+          "title": "Muriendo De Envidia",
+          "durationMs": 182000,
+          "rating": 3.5,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 197,
+          "albumId": 17,
+          "discNumber": 1,
+          "trackNumber": 11,
+          "title": "CAMBIA!",
+          "durationMs": 187000,
+          "rating": 3.5,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 198,
+          "albumId": 17,
+          "discNumber": 1,
+          "trackNumber": 12,
+          "title": "Cuándo Olvidaré",
+          "durationMs": 188000,
+          "rating": 4,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 199,
+          "albumId": 17,
+          "discNumber": 1,
+          "trackNumber": 13,
+          "title": "Los Tontos",
+          "durationMs": 194000,
+          "rating": 3.5,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 200,
+          "albumId": 17,
+          "discNumber": 1,
+          "trackNumber": 14,
+          "title": "Hong Kong",
+          "durationMs": 203000,
+          "rating": 3.5,
+          "rankOrder": null,
+          "isInterlude": false
+        }
+      ],
+      "battleRanking": null
     },
     {
       "id": 82,
