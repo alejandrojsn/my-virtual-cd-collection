@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T03:55:32.927Z",
+  "generatedAt": "2026-12-09T04:23:26.730Z",
   "albums": [
     {
       "id": 1,
@@ -289,243 +289,6 @@
       "battleRanking": null
     },
     {
-      "id": 10,
-      "externalId": "6176845",
-      "title": "Vessel",
-      "artist": "Twenty One Pilots",
-      "releaseYear": 2013,
-      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/b44fcb9ab89663fa6a965958cc48b177/1000x1000-000000-80-0-0.jpg",
-      "inQueue": false,
-      "createdAt": "2026-12-07 01:00:50",
-      "averageRating": 4.42,
-      "ratedCount": 12,
-      "trackCount": 12,
-      "countedTracks": 12,
-      "tracks": [
-        {
-          "id": 97,
-          "albumId": 10,
-          "discNumber": 1,
-          "trackNumber": 1,
-          "title": "Ode to Sleep",
-          "durationMs": 308000,
-          "rating": 5,
-          "rankOrder": 4,
-          "isInterlude": false
-        },
-        {
-          "id": 98,
-          "albumId": 10,
-          "discNumber": 1,
-          "trackNumber": 2,
-          "title": "Holding on to You",
-          "durationMs": 263000,
-          "rating": 5,
-          "rankOrder": 1,
-          "isInterlude": false
-        },
-        {
-          "id": 99,
-          "albumId": 10,
-          "discNumber": 1,
-          "trackNumber": 3,
-          "title": "Migraine",
-          "durationMs": 239000,
-          "rating": 4,
-          "rankOrder": 0,
-          "isInterlude": false
-        },
-        {
-          "id": 100,
-          "albumId": 10,
-          "discNumber": 1,
-          "trackNumber": 4,
-          "title": "House of Gold",
-          "durationMs": 163000,
-          "rating": 4,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 101,
-          "albumId": 10,
-          "discNumber": 1,
-          "trackNumber": 5,
-          "title": "Car Radio",
-          "durationMs": 267000,
-          "rating": 5,
-          "rankOrder": 0,
-          "isInterlude": false
-        },
-        {
-          "id": 102,
-          "albumId": 10,
-          "discNumber": 1,
-          "trackNumber": 6,
-          "title": "Semi-Automatic",
-          "durationMs": 253000,
-          "rating": 4,
-          "rankOrder": 2,
-          "isInterlude": false
-        },
-        {
-          "id": 103,
-          "albumId": 10,
-          "discNumber": 1,
-          "trackNumber": 7,
-          "title": "Screen",
-          "durationMs": 229000,
-          "rating": 4,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 104,
-          "albumId": 10,
-          "discNumber": 1,
-          "trackNumber": 8,
-          "title": "The Run and Go",
-          "durationMs": 229000,
-          "rating": 4,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 105,
-          "albumId": 10,
-          "discNumber": 1,
-          "trackNumber": 9,
-          "title": "Fake You Out",
-          "durationMs": 231000,
-          "rating": 4,
-          "rankOrder": 1,
-          "isInterlude": false
-        },
-        {
-          "id": 106,
-          "albumId": 10,
-          "discNumber": 1,
-          "trackNumber": 10,
-          "title": "Guns for Hands",
-          "durationMs": 273000,
-          "rating": 5,
-          "rankOrder": 2,
-          "isInterlude": false
-        },
-        {
-          "id": 107,
-          "albumId": 10,
-          "discNumber": 1,
-          "trackNumber": 11,
-          "title": "Trees",
-          "durationMs": 267000,
-          "rating": 5,
-          "rankOrder": 3,
-          "isInterlude": false
-        },
-        {
-          "id": 108,
-          "albumId": 10,
-          "discNumber": 1,
-          "trackNumber": 12,
-          "title": "Truce",
-          "durationMs": 142000,
-          "rating": 4,
-          "rankOrder": 4,
-          "isInterlude": false
-        }
-      ],
-      "battleRanking": {
-        "completedAt": "2026-12-08 03:13:46",
-        "entries": [
-          {
-            "trackId": 101,
-            "elo": 1064,
-            "wins": 4,
-            "losses": 0,
-            "rankPosition": 1
-          },
-          {
-            "trackId": 98,
-            "elo": 1048,
-            "wins": 4,
-            "losses": 1,
-            "rankPosition": 2
-          },
-          {
-            "trackId": 106,
-            "elo": 1032,
-            "wins": 4,
-            "losses": 2,
-            "rankPosition": 3
-          },
-          {
-            "trackId": 107,
-            "elo": 1032,
-            "wins": 4,
-            "losses": 2,
-            "rankPosition": 4
-          },
-          {
-            "trackId": 97,
-            "elo": 1000,
-            "wins": 3,
-            "losses": 3,
-            "rankPosition": 5
-          },
-          {
-            "trackId": 99,
-            "elo": 1000,
-            "wins": 3,
-            "losses": 3,
-            "rankPosition": 6
-          },
-          {
-            "trackId": 105,
-            "elo": 1000,
-            "wins": 3,
-            "losses": 3,
-            "rankPosition": 7
-          },
-          {
-            "trackId": 102,
-            "elo": 984,
-            "wins": 2,
-            "losses": 3,
-            "rankPosition": 8
-          },
-          {
-            "trackId": 103,
-            "elo": 968,
-            "wins": 1,
-            "losses": 3,
-            "rankPosition": 9
-          },
-          {
-            "trackId": 108,
-            "elo": 968,
-            "wins": 1,
-            "losses": 3,
-            "rankPosition": 10
-          },
-          {
-            "trackId": 100,
-            "elo": 952,
-            "wins": 1,
-            "losses": 4,
-            "rankPosition": 11
-          },
-          {
-            "trackId": 104,
-            "elo": 952,
-            "wins": 0,
-            "losses": 3,
-            "rankPosition": 12
-          }
-        ]
-      }
-    },
-    {
       "id": 36,
       "externalId": "1346746",
       "title": "Meteora",
@@ -706,8 +469,8 @@
           "trackNumber": 1,
           "title": "Is This It",
           "durationMs": 150000,
-          "rating": 5,
-          "rankOrder": 6,
+          "rating": 4.5,
+          "rankOrder": null,
           "isInterlude": false
         },
         {
@@ -740,7 +503,7 @@
           "title": "Barely Legal",
           "durationMs": 234000,
           "rating": 5,
-          "rankOrder": 4,
+          "rankOrder": null,
           "isInterlude": false
         },
         {
@@ -795,7 +558,7 @@
           "title": "New York City Cops",
           "durationMs": 210000,
           "rating": 5,
-          "rankOrder": 5,
+          "rankOrder": null,
           "isInterlude": false
         },
         {
@@ -816,7 +579,7 @@
           "trackNumber": 11,
           "title": "Take It Or Leave It",
           "durationMs": 194000,
-          "rating": 4,
+          "rating": 4.5,
           "rankOrder": null,
           "isInterlude": false
         }
@@ -903,89 +666,6 @@
           }
         ]
       }
-    },
-    {
-      "id": 2,
-      "externalId": "161920942",
-      "title": "Falling Asleep At The Wheel",
-      "artist": "Holly Humberstone",
-      "releaseYear": 2020,
-      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/bb708e4bca3b6ad95ebe339de441a80c/1000x1000-000000-80-0-0.jpg",
-      "inQueue": false,
-      "createdAt": "2026-12-06 22:51:53",
-      "averageRating": 4.33,
-      "ratedCount": 6,
-      "trackCount": 6,
-      "countedTracks": 6,
-      "tracks": [
-        {
-          "id": 10,
-          "albumId": 2,
-          "discNumber": 1,
-          "trackNumber": 1,
-          "title": "Deep End",
-          "durationMs": 171000,
-          "rating": 3,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 11,
-          "albumId": 2,
-          "discNumber": 1,
-          "trackNumber": 2,
-          "title": "Falling Asleep At The Wheel",
-          "durationMs": 203000,
-          "rating": 5,
-          "rankOrder": 0,
-          "isInterlude": false
-        },
-        {
-          "id": 12,
-          "albumId": 2,
-          "discNumber": 1,
-          "trackNumber": 3,
-          "title": "Overkill",
-          "durationMs": 186000,
-          "rating": 5,
-          "rankOrder": 1,
-          "isInterlude": false
-        },
-        {
-          "id": 13,
-          "albumId": 2,
-          "discNumber": 1,
-          "trackNumber": 4,
-          "title": "Drop Dead",
-          "durationMs": 177000,
-          "rating": 4,
-          "rankOrder": 0,
-          "isInterlude": false
-        },
-        {
-          "id": 14,
-          "albumId": 2,
-          "discNumber": 1,
-          "trackNumber": 5,
-          "title": "Vanilla",
-          "durationMs": 224000,
-          "rating": 5,
-          "rankOrder": 2,
-          "isInterlude": false
-        },
-        {
-          "id": 15,
-          "albumId": 2,
-          "discNumber": 1,
-          "trackNumber": 6,
-          "title": "Livewire",
-          "durationMs": 194000,
-          "rating": 4,
-          "rankOrder": null,
-          "isInterlude": false
-        }
-      ],
-      "battleRanking": null
     },
     {
       "id": 14,
@@ -1141,6 +821,362 @@
           "title": "Paladin Strait",
           "durationMs": 388000,
           "rating": 5,
+          "rankOrder": null,
+          "isInterlude": false
+        }
+      ],
+      "battleRanking": null
+    },
+    {
+      "id": 12,
+      "externalId": "74606742",
+      "title": "Trench",
+      "artist": "Twenty One Pilots",
+      "releaseYear": 2018,
+      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/765dc8aba0e893fc6d55af08572fc902/1000x1000-000000-80-0-0.jpg",
+      "inQueue": false,
+      "createdAt": "2026-12-07 01:01:08",
+      "averageRating": 4.29,
+      "ratedCount": 14,
+      "trackCount": 14,
+      "countedTracks": 12,
+      "tracks": [
+        {
+          "id": 123,
+          "albumId": 12,
+          "discNumber": 1,
+          "trackNumber": 1,
+          "title": "Jumpsuit",
+          "durationMs": 238000,
+          "rating": 4,
+          "rankOrder": 3,
+          "isInterlude": false
+        },
+        {
+          "id": 124,
+          "albumId": 12,
+          "discNumber": 1,
+          "trackNumber": 2,
+          "title": "Levitate",
+          "durationMs": 145000,
+          "rating": 5,
+          "rankOrder": 2,
+          "isInterlude": false
+        },
+        {
+          "id": 125,
+          "albumId": 12,
+          "discNumber": 1,
+          "trackNumber": 3,
+          "title": "Morph",
+          "durationMs": 258000,
+          "rating": 5,
+          "rankOrder": 3,
+          "isInterlude": false
+        },
+        {
+          "id": 126,
+          "albumId": 12,
+          "discNumber": 1,
+          "trackNumber": 4,
+          "title": "My Blood",
+          "durationMs": 229000,
+          "rating": 5,
+          "rankOrder": 4,
+          "isInterlude": false
+        },
+        {
+          "id": 127,
+          "albumId": 12,
+          "discNumber": 1,
+          "trackNumber": 5,
+          "title": "Chlorine",
+          "durationMs": 324000,
+          "rating": 5,
+          "rankOrder": 1,
+          "isInterlude": false
+        },
+        {
+          "id": 128,
+          "albumId": 12,
+          "discNumber": 1,
+          "trackNumber": 6,
+          "title": "Smithereens",
+          "durationMs": 177000,
+          "rating": 3,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 129,
+          "albumId": 12,
+          "discNumber": 1,
+          "trackNumber": 7,
+          "title": "Neon Gravestones",
+          "durationMs": 240000,
+          "rating": 4.5,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 130,
+          "albumId": 12,
+          "discNumber": 1,
+          "trackNumber": 8,
+          "title": "The Hype",
+          "durationMs": 265000,
+          "rating": 5,
+          "rankOrder": 0,
+          "isInterlude": false
+        },
+        {
+          "id": 131,
+          "albumId": 12,
+          "discNumber": 1,
+          "trackNumber": 9,
+          "title": "Nico and the Niners",
+          "durationMs": 225000,
+          "rating": 4,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 132,
+          "albumId": 12,
+          "discNumber": 1,
+          "trackNumber": 10,
+          "title": "Cut My Lip",
+          "durationMs": 282000,
+          "rating": 3,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 133,
+          "albumId": 12,
+          "discNumber": 1,
+          "trackNumber": 11,
+          "title": "Bandito",
+          "durationMs": 330000,
+          "rating": 4,
+          "rankOrder": 1,
+          "isInterlude": false
+        },
+        {
+          "id": 134,
+          "albumId": 12,
+          "discNumber": 1,
+          "trackNumber": 12,
+          "title": "Pet Cheetah",
+          "durationMs": 198000,
+          "rating": 3,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 135,
+          "albumId": 12,
+          "discNumber": 1,
+          "trackNumber": 13,
+          "title": "Legend",
+          "durationMs": 172000,
+          "rating": 3,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 136,
+          "albumId": 12,
+          "discNumber": 1,
+          "trackNumber": 14,
+          "title": "Leave the City",
+          "durationMs": 280000,
+          "rating": 4,
+          "rankOrder": 2,
+          "isInterlude": false
+        }
+      ],
+      "battleRanking": {
+        "completedAt": "2026-12-08 04:07:26",
+        "entries": [
+          {
+            "trackId": 130,
+            "elo": 1064,
+            "wins": 4,
+            "losses": 0,
+            "rankPosition": 1
+          },
+          {
+            "trackId": 127,
+            "elo": 1048,
+            "wins": 4,
+            "losses": 1,
+            "rankPosition": 2
+          },
+          {
+            "trackId": 125,
+            "elo": 1032,
+            "wins": 4,
+            "losses": 2,
+            "rankPosition": 3
+          },
+          {
+            "trackId": 126,
+            "elo": 1032,
+            "wins": 4,
+            "losses": 2,
+            "rankPosition": 4
+          },
+          {
+            "trackId": 129,
+            "elo": 1016,
+            "wins": 3,
+            "losses": 2,
+            "rankPosition": 5
+          },
+          {
+            "trackId": 124,
+            "elo": 1015,
+            "wins": 2,
+            "losses": 1,
+            "rankPosition": 6
+          },
+          {
+            "trackId": 131,
+            "elo": 1001,
+            "wins": 2,
+            "losses": 2,
+            "rankPosition": 7
+          },
+          {
+            "trackId": 123,
+            "elo": 1000,
+            "wins": 4,
+            "losses": 4,
+            "rankPosition": 8
+          },
+          {
+            "trackId": 133,
+            "elo": 1000,
+            "wins": 3,
+            "losses": 3,
+            "rankPosition": 9
+          },
+          {
+            "trackId": 128,
+            "elo": 984,
+            "wins": 2,
+            "losses": 3,
+            "rankPosition": 10
+          },
+          {
+            "trackId": 136,
+            "elo": 967,
+            "wins": 1,
+            "losses": 3,
+            "rankPosition": 11
+          },
+          {
+            "trackId": 135,
+            "elo": 953,
+            "wins": 0,
+            "losses": 3,
+            "rankPosition": 12
+          },
+          {
+            "trackId": 134,
+            "elo": 952,
+            "wins": 2,
+            "losses": 5,
+            "rankPosition": 13
+          },
+          {
+            "trackId": 132,
+            "elo": 936,
+            "wins": 0,
+            "losses": 4,
+            "rankPosition": 14
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "externalId": "161920942",
+      "title": "Falling Asleep At The Wheel",
+      "artist": "Holly Humberstone",
+      "releaseYear": 2020,
+      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/bb708e4bca3b6ad95ebe339de441a80c/1000x1000-000000-80-0-0.jpg",
+      "inQueue": false,
+      "createdAt": "2026-12-06 22:51:53",
+      "averageRating": 4.25,
+      "ratedCount": 6,
+      "trackCount": 6,
+      "countedTracks": 6,
+      "tracks": [
+        {
+          "id": 10,
+          "albumId": 2,
+          "discNumber": 1,
+          "trackNumber": 1,
+          "title": "Deep End",
+          "durationMs": 171000,
+          "rating": 3,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 11,
+          "albumId": 2,
+          "discNumber": 1,
+          "trackNumber": 2,
+          "title": "Falling Asleep At The Wheel",
+          "durationMs": 203000,
+          "rating": 5,
+          "rankOrder": 0,
+          "isInterlude": false
+        },
+        {
+          "id": 12,
+          "albumId": 2,
+          "discNumber": 1,
+          "trackNumber": 3,
+          "title": "Overkill",
+          "durationMs": 186000,
+          "rating": 5,
+          "rankOrder": 1,
+          "isInterlude": false
+        },
+        {
+          "id": 13,
+          "albumId": 2,
+          "discNumber": 1,
+          "trackNumber": 4,
+          "title": "Drop Dead",
+          "durationMs": 177000,
+          "rating": 4,
+          "rankOrder": 0,
+          "isInterlude": false
+        },
+        {
+          "id": 14,
+          "albumId": 2,
+          "discNumber": 1,
+          "trackNumber": 5,
+          "title": "Vanilla",
+          "durationMs": 224000,
+          "rating": 5,
+          "rankOrder": 2,
+          "isInterlude": false
+        },
+        {
+          "id": 15,
+          "albumId": 2,
+          "discNumber": 1,
+          "trackNumber": 6,
+          "title": "Livewire",
+          "durationMs": 194000,
+          "rating": 3.5,
           "rankOrder": null,
           "isInterlude": false
         }
@@ -1328,8 +1364,8 @@
           "trackNumber": 1,
           "title": "Heavydirtysoul",
           "durationMs": 234000,
-          "rating": 5,
-          "rankOrder": 4,
+          "rating": 4.5,
+          "rankOrder": null,
           "isInterlude": false
         },
         {
@@ -1372,8 +1408,8 @@
           "trackNumber": 5,
           "title": "Tear in My Heart",
           "durationMs": 188000,
-          "rating": 5,
-          "rankOrder": 2,
+          "rating": 4.5,
+          "rankOrder": null,
           "isInterlude": false
         },
         {
@@ -1383,8 +1419,8 @@
           "trackNumber": 6,
           "title": "Lane Boy",
           "durationMs": 253000,
-          "rating": 5,
-          "rankOrder": 3,
+          "rating": 4.5,
+          "rankOrder": null,
           "isInterlude": false
         },
         {
@@ -1416,7 +1452,7 @@
           "trackNumber": 9,
           "title": "Polarize",
           "durationMs": 226000,
-          "rating": 3,
+          "rating": 4,
           "rankOrder": null,
           "isInterlude": false
         },
@@ -1449,8 +1485,8 @@
           "trackNumber": 12,
           "title": "Hometown",
           "durationMs": 234000,
-          "rating": 5,
-          "rankOrder": 5,
+          "rating": 4.5,
+          "rankOrder": null,
           "isInterlude": false
         },
         {
@@ -1460,7 +1496,7 @@
           "trackNumber": 13,
           "title": "Not Today",
           "durationMs": 238000,
-          "rating": 3,
+          "rating": 4,
           "rankOrder": null,
           "isInterlude": false
         },
@@ -1479,274 +1515,238 @@
       "battleRanking": null
     },
     {
-      "id": 12,
-      "externalId": "74606742",
-      "title": "Trench",
+      "id": 10,
+      "externalId": "6176845",
+      "title": "Vessel",
       "artist": "Twenty One Pilots",
-      "releaseYear": 2018,
-      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/765dc8aba0e893fc6d55af08572fc902/1000x1000-000000-80-0-0.jpg",
+      "releaseYear": 2013,
+      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/b44fcb9ab89663fa6a965958cc48b177/1000x1000-000000-80-0-0.jpg",
       "inQueue": false,
-      "createdAt": "2026-12-07 01:01:08",
+      "createdAt": "2026-12-07 01:00:50",
       "averageRating": 4.25,
-      "ratedCount": 14,
-      "trackCount": 14,
+      "ratedCount": 12,
+      "trackCount": 12,
       "countedTracks": 12,
       "tracks": [
         {
-          "id": 123,
-          "albumId": 12,
+          "id": 97,
+          "albumId": 10,
           "discNumber": 1,
           "trackNumber": 1,
-          "title": "Jumpsuit",
-          "durationMs": 238000,
-          "rating": 4,
-          "rankOrder": 3,
+          "title": "Ode to Sleep",
+          "durationMs": 308000,
+          "rating": 4.5,
+          "rankOrder": null,
           "isInterlude": false
         },
         {
-          "id": 124,
-          "albumId": 12,
+          "id": 98,
+          "albumId": 10,
           "discNumber": 1,
           "trackNumber": 2,
-          "title": "Levitate",
-          "durationMs": 145000,
-          "rating": 5,
-          "rankOrder": 2,
-          "isInterlude": false
-        },
-        {
-          "id": 125,
-          "albumId": 12,
-          "discNumber": 1,
-          "trackNumber": 3,
-          "title": "Morph",
-          "durationMs": 258000,
-          "rating": 5,
-          "rankOrder": 3,
-          "isInterlude": false
-        },
-        {
-          "id": 126,
-          "albumId": 12,
-          "discNumber": 1,
-          "trackNumber": 4,
-          "title": "My Blood",
-          "durationMs": 229000,
-          "rating": 5,
-          "rankOrder": 4,
-          "isInterlude": false
-        },
-        {
-          "id": 127,
-          "albumId": 12,
-          "discNumber": 1,
-          "trackNumber": 5,
-          "title": "Chlorine",
-          "durationMs": 324000,
+          "title": "Holding on to You",
+          "durationMs": 263000,
           "rating": 5,
           "rankOrder": 1,
           "isInterlude": false
         },
         {
-          "id": 128,
-          "albumId": 12,
+          "id": 99,
+          "albumId": 10,
           "discNumber": 1,
-          "trackNumber": 6,
-          "title": "Smithereens",
-          "durationMs": 177000,
-          "rating": 3,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 129,
-          "albumId": 12,
-          "discNumber": 1,
-          "trackNumber": 7,
-          "title": "Neon Gravestones",
-          "durationMs": 240000,
+          "trackNumber": 3,
+          "title": "Migraine",
+          "durationMs": 239000,
           "rating": 4,
+          "rankOrder": 0,
+          "isInterlude": false
+        },
+        {
+          "id": 100,
+          "albumId": 10,
+          "discNumber": 1,
+          "trackNumber": 4,
+          "title": "House of Gold",
+          "durationMs": 163000,
+          "rating": 3.5,
           "rankOrder": null,
           "isInterlude": false
         },
         {
-          "id": 130,
-          "albumId": 12,
+          "id": 101,
+          "albumId": 10,
           "discNumber": 1,
-          "trackNumber": 8,
-          "title": "The Hype",
-          "durationMs": 265000,
+          "trackNumber": 5,
+          "title": "Car Radio",
+          "durationMs": 267000,
           "rating": 5,
           "rankOrder": 0,
           "isInterlude": false
         },
         {
-          "id": 131,
-          "albumId": 12,
+          "id": 102,
+          "albumId": 10,
+          "discNumber": 1,
+          "trackNumber": 6,
+          "title": "Semi-Automatic",
+          "durationMs": 253000,
+          "rating": 4,
+          "rankOrder": 2,
+          "isInterlude": false
+        },
+        {
+          "id": 103,
+          "albumId": 10,
+          "discNumber": 1,
+          "trackNumber": 7,
+          "title": "Screen",
+          "durationMs": 229000,
+          "rating": 3.5,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 104,
+          "albumId": 10,
+          "discNumber": 1,
+          "trackNumber": 8,
+          "title": "The Run and Go",
+          "durationMs": 229000,
+          "rating": 3.5,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 105,
+          "albumId": 10,
           "discNumber": 1,
           "trackNumber": 9,
-          "title": "Nico and the Niners",
-          "durationMs": 225000,
-          "rating": 4,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 132,
-          "albumId": 12,
-          "discNumber": 1,
-          "trackNumber": 10,
-          "title": "Cut My Lip",
-          "durationMs": 282000,
-          "rating": 3,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 133,
-          "albumId": 12,
-          "discNumber": 1,
-          "trackNumber": 11,
-          "title": "Bandito",
-          "durationMs": 330000,
+          "title": "Fake You Out",
+          "durationMs": 231000,
           "rating": 4,
           "rankOrder": 1,
           "isInterlude": false
         },
         {
-          "id": 134,
-          "albumId": 12,
+          "id": 106,
+          "albumId": 10,
+          "discNumber": 1,
+          "trackNumber": 10,
+          "title": "Guns for Hands",
+          "durationMs": 273000,
+          "rating": 5,
+          "rankOrder": 2,
+          "isInterlude": false
+        },
+        {
+          "id": 107,
+          "albumId": 10,
+          "discNumber": 1,
+          "trackNumber": 11,
+          "title": "Trees",
+          "durationMs": 267000,
+          "rating": 5,
+          "rankOrder": 3,
+          "isInterlude": false
+        },
+        {
+          "id": 108,
+          "albumId": 10,
           "discNumber": 1,
           "trackNumber": 12,
-          "title": "Pet Cheetah",
-          "durationMs": 198000,
-          "rating": 3,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 135,
-          "albumId": 12,
-          "discNumber": 1,
-          "trackNumber": 13,
-          "title": "Legend",
-          "durationMs": 172000,
-          "rating": 3,
-          "rankOrder": null,
-          "isInterlude": false
-        },
-        {
-          "id": 136,
-          "albumId": 12,
-          "discNumber": 1,
-          "trackNumber": 14,
-          "title": "Leave the City",
-          "durationMs": 280000,
+          "title": "Truce",
+          "durationMs": 142000,
           "rating": 4,
-          "rankOrder": 2,
+          "rankOrder": 4,
           "isInterlude": false
         }
       ],
       "battleRanking": {
-        "completedAt": "2026-12-08 04:07:26",
+        "completedAt": "2026-12-08 03:13:46",
         "entries": [
           {
-            "trackId": 130,
+            "trackId": 101,
             "elo": 1064,
             "wins": 4,
             "losses": 0,
             "rankPosition": 1
           },
           {
-            "trackId": 127,
+            "trackId": 98,
             "elo": 1048,
             "wins": 4,
             "losses": 1,
             "rankPosition": 2
           },
           {
-            "trackId": 125,
+            "trackId": 106,
             "elo": 1032,
             "wins": 4,
             "losses": 2,
             "rankPosition": 3
           },
           {
-            "trackId": 126,
+            "trackId": 107,
             "elo": 1032,
             "wins": 4,
             "losses": 2,
             "rankPosition": 4
           },
           {
-            "trackId": 129,
-            "elo": 1016,
+            "trackId": 97,
+            "elo": 1000,
             "wins": 3,
-            "losses": 2,
+            "losses": 3,
             "rankPosition": 5
           },
           {
-            "trackId": 124,
-            "elo": 1015,
-            "wins": 2,
-            "losses": 1,
+            "trackId": 99,
+            "elo": 1000,
+            "wins": 3,
+            "losses": 3,
             "rankPosition": 6
           },
           {
-            "trackId": 131,
-            "elo": 1001,
-            "wins": 2,
-            "losses": 2,
+            "trackId": 105,
+            "elo": 1000,
+            "wins": 3,
+            "losses": 3,
             "rankPosition": 7
           },
           {
-            "trackId": 123,
-            "elo": 1000,
-            "wins": 4,
-            "losses": 4,
+            "trackId": 102,
+            "elo": 984,
+            "wins": 2,
+            "losses": 3,
             "rankPosition": 8
           },
           {
-            "trackId": 133,
-            "elo": 1000,
-            "wins": 3,
+            "trackId": 103,
+            "elo": 968,
+            "wins": 1,
             "losses": 3,
             "rankPosition": 9
           },
           {
-            "trackId": 128,
-            "elo": 984,
-            "wins": 2,
+            "trackId": 108,
+            "elo": 968,
+            "wins": 1,
             "losses": 3,
             "rankPosition": 10
           },
           {
-            "trackId": 136,
-            "elo": 967,
+            "trackId": 100,
+            "elo": 952,
             "wins": 1,
-            "losses": 3,
+            "losses": 4,
             "rankPosition": 11
           },
           {
-            "trackId": 135,
-            "elo": 953,
+            "trackId": 104,
+            "elo": 952,
             "wins": 0,
             "losses": 3,
             "rankPosition": 12
-          },
-          {
-            "trackId": 134,
-            "elo": 952,
-            "wins": 2,
-            "losses": 5,
-            "rankPosition": 13
-          },
-          {
-            "trackId": 132,
-            "elo": 936,
-            "wins": 0,
-            "losses": 4,
-            "rankPosition": 14
           }
         ]
       }
