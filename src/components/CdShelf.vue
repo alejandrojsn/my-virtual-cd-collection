@@ -1,7 +1,10 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
 import CdCard from './CdCard.vue'
+import { startCdOpen } from '../utils/cdOpenTransition.js'
+
+const router = useRouter()
 
 const props = defineProps({
   albums: {
@@ -80,6 +83,22 @@ function formatScore(avg) {
   if (avg === null || avg === undefined) return null
   return avg.toFixed(2)
 }
+
+function handleLabelClick(event, album) {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return
+  }
+  event.preventDefault()
+  const caseEl = containerRef.value?.querySelector(`.jewel-case[data-album-id="${album.id}"]`) || null
+  startCdOpen(album, caseEl, router)
+}
 </script>
 
 <template>
@@ -119,21 +138,24 @@ function formatScore(avg) {
         <RouterLink
           v-for="album in row.items"
           :key="`label-${album.id}`"
+          v-slot="{ href }"
+          custom
           :to="`/album/${album.id}`"
-          class="shelf-label"
         >
-          <div class="label-title" :title="album.title">{{ album.title }}</div>
-          <div class="label-artist" :title="album.artist">{{ album.artist }}</div>
-          <div class="label-rating">
-            <span v-if="formatScore(album.averageRating)" class="label-score">
-              ★ <strong>{{ formatScore(album.averageRating) }}</strong>
-              <span v-if="album.trackCount" class="label-progress">
-                ({{ album.ratedCount }}/{{ album.trackCount }})
+          <a :href="href" class="shelf-label" @click="handleLabelClick($event, album)">
+            <div class="label-title" :title="album.title">{{ album.title }}</div>
+            <div class="label-artist" :title="album.artist">{{ album.artist }}</div>
+            <div class="label-rating">
+              <span v-if="formatScore(album.averageRating)" class="label-score">
+                ★ <strong>{{ formatScore(album.averageRating) }}</strong>
+                <span v-if="album.trackCount" class="label-progress">
+                  ({{ album.ratedCount }}/{{ album.trackCount }})
+                </span>
               </span>
-            </span>
-            <span v-else-if="album.inQueue" class="label-queue">In Queue</span>
-            <span v-else class="label-unranked">Unranked</span>
-          </div>
+              <span v-else-if="album.inQueue" class="label-queue">In Queue</span>
+              <span v-else class="label-unranked">Unranked</span>
+            </div>
+          </a>
         </RouterLink>
       </div>
     </div>

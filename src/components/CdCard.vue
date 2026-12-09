@@ -1,6 +1,29 @@
 <script setup>
-import { computed } from 'vue'
-import { RouterLink } from 'vue-router'
+import { computed, ref } from 'vue'
+import { RouterLink, useRouter } from 'vue-router'
+import { cdOpenState, startCdOpen } from '../utils/cdOpenTransition.js'
+
+const router = useRouter()
+const jewelCaseRef = ref(null)
+
+const isOpening = computed(
+  () => cdOpenState.active && cdOpenState.album?.id === props.album.id
+)
+
+function handleOpen(event) {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return
+  }
+  event.preventDefault()
+  startCdOpen(props.album, jewelCaseRef.value, router)
+}
 
 const props = defineProps({
   album: {
@@ -31,36 +54,38 @@ const ratingTier = computed(() => {
 </script>
 
 <template>
-  <RouterLink :to="`/album/${album.id}`" class="cd-item">
-    <div class="jewel-stand">
-      <div class="jewel-case">
-        <div class="jewel-spine" aria-hidden="true"></div>
-        <div class="jewel-cover-wrap">
-          <img
-            v-if="album.coverUrl"
-            :src="album.coverUrl"
-            :alt="`${album.title} cover`"
-            class="jewel-cover"
-            loading="lazy"
-          />
-          <div v-else class="jewel-placeholder">
-            <span class="disc-icon">◎</span>
-            <span class="placeholder-title">{{ album.title }}</span>
+  <RouterLink v-slot="{ href }" custom :to="`/album/${album.id}`">
+    <a :href="href" class="cd-item" @click="handleOpen">
+      <div class="jewel-stand" :class="{ 'is-opening': isOpening }">
+        <div ref="jewelCaseRef" class="jewel-case" :data-album-id="album.id">
+          <div class="jewel-spine" aria-hidden="true"></div>
+          <div class="jewel-cover-wrap">
+            <img
+              v-if="album.coverUrl"
+              :src="album.coverUrl"
+              :alt="`${album.title} cover`"
+              class="jewel-cover"
+              loading="lazy"
+            />
+            <div v-else class="jewel-placeholder">
+              <span class="disc-icon">◎</span>
+              <span class="placeholder-title">{{ album.title }}</span>
+            </div>
+
+            <div class="jewel-sheen" aria-hidden="true"></div>
+
+            <span v-if="rank !== null" class="rank-pill">#{{ rank }}</span>
+            <span class="rating-pill" :class="`tier-${ratingTier}`">
+              <template v-if="formattedRating">★ {{ formattedRating }}</template>
+              <template v-else-if="album.inQueue">In Queue</template>
+              <template v-else>Unranked</template>
+            </span>
           </div>
-
-          <div class="jewel-sheen" aria-hidden="true"></div>
-
-          <span v-if="rank !== null" class="rank-pill">#{{ rank }}</span>
-          <span class="rating-pill" :class="`tier-${ratingTier}`">
-            <template v-if="formattedRating">★ {{ formattedRating }}</template>
-            <template v-else-if="album.inQueue">In Queue</template>
-            <template v-else>Unranked</template>
-          </span>
         </div>
+        <!-- Contact shadow right where the CD case meets the wooden plank -->
+        <div class="cd-contact-shadow" aria-hidden="true"></div>
       </div>
-      <!-- Contact shadow right where the CD case meets the wooden plank -->
-      <div class="cd-contact-shadow" aria-hidden="true"></div>
-    </div>
+    </a>
   </RouterLink>
 </template>
 
@@ -80,6 +105,10 @@ const ratingTier = computed(() => {
 .jewel-stand {
   position: relative;
   width: 100%;
+}
+
+.jewel-stand.is-opening {
+  opacity: 0;
 }
 
 .jewel-case {
