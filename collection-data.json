@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T03:43:46.602Z",
+  "generatedAt": "2026-12-09T03:55:32.927Z",
   "albums": [
     {
       "id": 1,
@@ -8983,6 +8983,315 @@
           "trackNumber": 20,
           "title": "Showbiz",
           "durationMs": 230000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        }
+      ],
+      "battleRanking": null
+    },
+    {
+      "id": 89,
+      "externalId": "108706862",
+      "title": "Norman Fucking Rockwell!",
+      "artist": "Lana Del Rey",
+      "releaseYear": 2019,
+      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/c0f4f022fa51f13e877aae2e758e241d/1000x1000-000000-80-0-0.jpg",
+      "inQueue": true,
+      "createdAt": "2026-12-09 03:50:00",
+      "averageRating": null,
+      "ratedCount": 0,
+      "trackCount": 14,
+      "countedTracks": 0,
+      "tracks": [
+        {
+          "id": 1143,
+          "albumId": 89,
+          "discNumber": 1,
+          "trackNumber": 1,
+          "title": "Norman fucking Rockwell",
+          "durationMs": 248000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1144,
+          "albumId": 89,
+          "discNumber": 1,
+          "trackNumber": 2,
+          "title": "Mariners Apartment Complex",
+          "durationMs": 246000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1145,
+          "albumId": 89,
+          "discNumber": 1,
+          "trackNumber": 3,
+          "title": "Venice Bitch",
+          "durationMs": 576000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1146,
+          "albumId": 89,
+          "discNumber": 1,
+          "trackNumber": 4,
+          "title": "Fuck it I love you",
+          "durationMs": 218000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1147,
+          "albumId": 89,
+          "discNumber": 1,
+          "trackNumber": 5,
+          "title": "Doin' Time",
+          "durationMs": 202000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1148,
+          "albumId": 89,
+          "discNumber": 1,
+          "trackNumber": 6,
+          "title": "Love song",
+          "durationMs": 229000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1149,
+          "albumId": 89,
+          "discNumber": 1,
+          "trackNumber": 7,
+          "title": "Cinnamon Girl",
+          "durationMs": 300000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1150,
+          "albumId": 89,
+          "discNumber": 1,
+          "trackNumber": 8,
+          "title": "How to disappear",
+          "durationMs": 228000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1151,
+          "albumId": 89,
+          "discNumber": 1,
+          "trackNumber": 9,
+          "title": "California",
+          "durationMs": 305000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1152,
+          "albumId": 89,
+          "discNumber": 1,
+          "trackNumber": 10,
+          "title": "The Next Best American Record",
+          "durationMs": 349000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1153,
+          "albumId": 89,
+          "discNumber": 1,
+          "trackNumber": 11,
+          "title": "The greatest",
+          "durationMs": 300000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1154,
+          "albumId": 89,
+          "discNumber": 1,
+          "trackNumber": 12,
+          "title": "Bartender",
+          "durationMs": 263000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1155,
+          "albumId": 89,
+          "discNumber": 1,
+          "trackNumber": 13,
+          "title": "Happiness is a butterfly",
+          "durationMs": 272000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1156,
+          "albumId": 89,
+          "discNumber": 1,
+          "trackNumber": 14,
+          "title": "hope is a dangerous thing for a woman like me to have - but I have it",
+          "durationMs": 324000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        }
+      ],
+      "battleRanking": null
+    },
+    {
+      "id": 88,
+      "externalId": "7898271",
+      "title": "Ultraviolence",
+      "artist": "Lana Del Rey",
+      "releaseYear": 2014,
+      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/b52b26d48c81c5edba0efbdda044b33a/1000x1000-000000-80-0-0.jpg",
+      "inQueue": true,
+      "createdAt": "2026-12-09 03:49:44",
+      "averageRating": null,
+      "ratedCount": 0,
+      "trackCount": 11,
+      "countedTracks": 0,
+      "tracks": [
+        {
+          "id": 1132,
+          "albumId": 88,
+          "discNumber": 1,
+          "trackNumber": 1,
+          "title": "Cruel World",
+          "durationMs": 398000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1133,
+          "albumId": 88,
+          "discNumber": 1,
+          "trackNumber": 2,
+          "title": "Ultraviolence",
+          "durationMs": 249000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1134,
+          "albumId": 88,
+          "discNumber": 1,
+          "trackNumber": 3,
+          "title": "Shades Of Cool",
+          "durationMs": 340000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1135,
+          "albumId": 88,
+          "discNumber": 1,
+          "trackNumber": 4,
+          "title": "Brooklyn Baby",
+          "durationMs": 349000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1136,
+          "albumId": 88,
+          "discNumber": 1,
+          "trackNumber": 5,
+          "title": "West Coast",
+          "durationMs": 255000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1137,
+          "albumId": 88,
+          "discNumber": 1,
+          "trackNumber": 6,
+          "title": "Sad Girl",
+          "durationMs": 317000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1138,
+          "albumId": 88,
+          "discNumber": 1,
+          "trackNumber": 7,
+          "title": "Pretty When You Cry",
+          "durationMs": 232000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1139,
+          "albumId": 88,
+          "discNumber": 1,
+          "trackNumber": 8,
+          "title": "Money Power Glory",
+          "durationMs": 268000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1140,
+          "albumId": 88,
+          "discNumber": 1,
+          "trackNumber": 9,
+          "title": "Fucked My Way Up To The Top",
+          "durationMs": 210000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1141,
+          "albumId": 88,
+          "discNumber": 1,
+          "trackNumber": 10,
+          "title": "Old Money",
+          "durationMs": 269000,
+          "rating": null,
+          "rankOrder": null,
+          "isInterlude": false
+        },
+        {
+          "id": 1142,
+          "albumId": 88,
+          "discNumber": 1,
+          "trackNumber": 11,
+          "title": "The Other Woman",
+          "durationMs": 178000,
           "rating": null,
           "rankOrder": null,
           "isInterlude": false
